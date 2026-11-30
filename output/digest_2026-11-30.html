@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Monday, November 30, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">30</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">5</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 2 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:53%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 5 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 23 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">3</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/politics/live/2026/nov/30/andy-burnham-liaison-committee-electoral-reform-proportional-representation-lib-dems-greens-conservatives-uk-politics-latest-news-updates" target="_blank">Burnham says he wants global agreement on AI controls – UK politics live</a></div>
+  <div class="article-summary">Prime Minister Rishi Sunak is urging global agreement on controls for rapidly advancing artificial intelligence, highlighting it as a key focus for the UK's upcoming G20 presidency. This push for AI governance is crucial as the technology's development poses significant, yet unspecified, implications for climate action and global stability.</div>
+  <div class="article-meta">Nov 30, 2026  19:20 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">African Climate Wire</div>
+  <div class="article-title"><a href="https://africanclimatewire.org/2026/11/from-cop31-to-cop32-designing-a-just-transition-mechanism-that-delivers/" target="_blank">From COP31 to COP32: Designing a Just Transition Mechanism That Delivers</a></div>
+  <div class="article-summary">COP31 made progress on the concept of just transitions, but the practicalities of a Just Transition Mechanism remain undefined. As COP32 approaches in Ethiopia, Africa can now lead the charge in designing a mechanism that bridges implementation gaps and ensures developing nations are more equitably included in the global climate transition.</div>
+  <div class="article-meta">Nov 30, 2026  17:08 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/11/30/eu-crisis-relief-favors-fossil-fuels-over-electrification/" target="_blank">EU crisis relief favors fossil fuels over electrification</a></div>
+  <div class="article-summary">Most of the relief European governments rolled out during this year's fossil fuel price shock went to cutting the cost of oil-based fuels, while electricity still carries heavier taxes and levies than gas in most member states, says energy think tank…</div>
+  <div class="article-meta">Nov 30, 2026  15:15 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/11/30/ego-16-inch-cordless-line-iq-powerload-string-trimmer-greenworks-worx-tools-more/" target="_blank">EGO 16-inch cordless Line IQ + POWERLOAD string trimmer $199 low, Greenworks and Worx tools up to 49% off, Mammotion, more</a></div>
+  <div class="article-summary">Amazon’sCyber Monday Saleis in full swing, giving us a mix of new and ongoing tool Green Deals that won’t be lasting much longer – and we’ve got these and so much more together in ourCyber Monday Green Deals hub here. To start, there’s theEGO 16-inch…</div>
+  <div class="article-meta">Nov 30, 2026  19:17 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/11/30/vw-id-buzz-return-us-plus-replacement-for-id-4/" target="_blank">Volkswagen’s ID. Buzz will make a comeback in the US, plus a replacement for the ID.4</a></div>
+  <div class="article-summary">Volkswagen is bringing the updated ID. Buzz back to the US in 2028 and replacing the struggling ID.4 with the ID. Tiguan in 2027, signaling a critical push to revitalize its electric vehicle sales in a key market. This strategic shift is crucial as the automaker faces declining sales and aims to compete more effectively in the growing EV sector.</div>
+  <div class="article-meta">Nov 30, 2026  18:52 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/11/30/us-solar-module-inventories-hit-record-as-prices-ease-ahead-of-tariffs/" target="_blank">US solar module inventories hit record as prices ease ahead of tariffs</a></div>
+  <div class="article-summary">US solar module inventories surged to a record 589 MW in Q3 2026, driven by buyers stockpiling ahead of anticipated minimum import prices. This build-up signals a potential slowdown in new solar deployment as the market adjusts to upcoming tariffs, impacting the pace of clean energy transition.</div>
+  <div class="article-meta">Nov 30, 2026  18:45 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/11/30/1000-miles-later-this-is-my-favorite-low-cost-fitness-focused-e-bike/" target="_blank">1,000 miles later, this is my favorite low-cost fitness-focused e-bike</a></div>
+  <div class="article-summary">This review highlights the Ride1Up Roadster V3, a fitness-focused e-bike that prioritizes rider input over automated assistance, proving a compelling option after 1,000 miles. While the article doesn't directly address climate impact, the emphasis on a lower-cost, more engaging e-bike experience could encourage wider adoption of electric mobility, potentially displacing more carbon-intensive transportation.</div>
+  <div class="article-meta">Nov 30, 2026  18:18 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/11/30/hoymiles-launches-125-kw-522-kwh-four-hour-ci-storage-system/" target="_blank">Hoymiles launches 125 kW/522 kWh four-hour C&I storage system</a></div>
+  <div class="article-summary">Hoymiles has launched a new 125 kW/522 kWh four-hour commercial and industrial battery storage system, doubling the capacity of its previous model. This advancement is crucial for grid stability and renewable energy integration, enabling businesses to store and deploy clean energy more effectively.</div>
+  <div class="article-meta">Nov 30, 2026  17:53 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>💰  Climate Finance</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/11/30/tesla-tsla-stock-spacex-merger-january-rush/" target="_blank">Tesla (TSLA) jumps 16% as SpaceX merger rushes toward January</a></div>
+  <div class="article-summary">Tesla's stock surged 16% last week, driven by accelerated talks for a SpaceX merger, with a deal now targeted for early January. This consolidation, if finalized, could significantly reshape the electric vehicle and space exploration sectors, potentially impacting future investment and innovation in both climate-critical industries.</div>
+  <div class="article-meta">Nov 30, 2026  17:42 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/lifeandstyle/2026/nov/30/holly-berries-christmas-trees-traditional-festive-decorations-shortages-climate" target="_blank">Love traditional Christmas decorations? Get ready for some bad news</a></div>
+  <div class="article-summary">This year's unseasonably hot summer has decimated holly berry production, causing prices to skyrocket and signaling a broader climate crisis impacting seasonal harvests. The scarcity of holly berries, alongside smaller pumpkins and fewer conkers, foreshadows escalating costs for traditional Christmas greenery and other produce as extreme weather events intensify.</div>
+  <div class="article-meta">Nov 30, 2026  17:42 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">2</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/commentisfree/2026/nov/30/democrats-energy-prices-climate-crisis" target="_blank">A simple way Democrats can ease energy prices – and fight the climate crisis | Aaron Regunberg</a></div>
+  <div class="article-summary">An excess profit tax on fossil fuels would ease pain at the pump and limit rank profiteering as oil companies rake in cashThere’s no single explanation for the voter angst that just delivered Democrats their best midterm results since Watergate. But…</div>
+  <div class="article-meta">Nov 30, 2026  14:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/30112026/florida-quiet-hurricane-season/" target="_blank">Damaging Rains in Florida Cap One of the Quietest Hurricane Seasons on Record</a></div>
+  <div class="article-summary">Damaging back-to-back rain events that swamped Florida this month coincided with the end of one of the quietest hurricane seasons on record, with only one storm, Isaias, reaching hurricane strength—the fewest since 1925. Parts of the state were drenc…</div>
+  <div class="article-meta">Nov 30, 2026  13:00 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Monday, November 30, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
