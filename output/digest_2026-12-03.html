@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Thursday, December 03, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">43</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">5</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 4 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:49%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 3 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 36 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/02/diesel-no-longer-part-of-trucking-future-say-investors/" target="_blank">Diesel No Longer Part of Trucking Future, Say Investors</a></div>
+  <div class="article-summary">A powerful bloc of investors managing €1 trillion is pushing the EU to uphold its current CO2 reduction targets for trucks, signaling a decisive shift away from diesel. This move is crucial for maintaining the competitiveness of Europe's trucking sector and accelerating the transition to cleaner, more sustainable logistics solutions.</div>
+  <div class="article-meta">Dec 03, 2026  06:18 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/02/forget-antalya-london-is-where-the-eu-really-has-to-stand-its-ground/" target="_blank">Forget Antalya: London Is Where The EU Really Has To Stand Its Ground</a></div>
+  <div class="article-summary">The EU's recent climate negotiations in Antalya, Turkey, failed to yield meaningful progress, leaving delegates exhausted. This outcome highlights the need for the EU to assert stronger leadership, potentially by shifting its focus to domestic policy and international engagement in London, to drive genuine climate action.</div>
+  <div class="article-meta">Dec 03, 2026  05:42 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/australia-news/2026/dec/03/albanese-government-approves-hunter-valley-operations-singleton-largest-coalmine-expansion-nsw-history" target="_blank">Albanese government approves largest coalmine expansion in NSW history</a></div>
+  <div class="article-summary">The Albanese government has greenlit the Hunter Valley Operations expansion in NSW, Australia's largest coalmine project to date, permitting operations until 2045. This decision allows for the extraction of coal that will generate over 800 million tonnes of climate pollution, significantly undermining global efforts to limit warming.</div>
+  <div class="article-meta">Dec 03, 2026  05:29 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/02/the-veef-loophole-a-fake-clean-car/" target="_blank">The VEEF Loophole: A Fake Clean Car</a></div>
+  <div class="article-summary">How the EU intends to deceive consumers by labelling combustion cars running on biofuels as ‘zero-emission’. The EU car CO₂ targets are delivering record electric car sales and a wave of affordable models. However, current political compromises on th…</div>
+  <div class="article-meta">Dec 03, 2026  04:32 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/02122026/new-york-data-center-moratorium-legislation/" target="_blank">New York Lawmakers Say the State’s Data Center Moratorium Doesn’t Go Far Enough</a></div>
+  <div class="article-summary">Outside New York Gov. Kathy Hochul’s Manhattan office, a couple dozen protesters gathered Wednesday to call for passage of a state law they say would better protect residents from the environmental impacts of data centers as well as from rising utili…</div>
+  <div class="article-meta">Dec 03, 2026  03:18 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/02/2026-ride-rewind-look-back-on-your-year-with-waymo/" target="_blank">2026 Ride Rewind: Look Back on Your Year with Waymo</a></div>
+  <div class="article-summary">Waymo's 2026 "Ride Rewind" highlights a year of significant autonomous vehicle deployment, including supporting the first autonomous World Cup and major cultural events. This expansion of driverless technology is crucial for decarbonizing transportation, a key sector in mitigating climate change.</div>
+  <div class="article-meta">Dec 03, 2026  07:19 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/02/hot-water-done-right-meet-the-2026-excellence-in-advanced-water-heating-award-winners/" target="_blank">Hot Water, Done Right: Meet the 2026 Excellence in Advanced Water Heating Award Winners</a></div>
+  <div class="article-summary">Heat pump water heaters (HPWHs) use 75% less energy than conventional water heaters, cutting energy use, long-term costs, and emissions while still meeting hot water needs. The Advanced Water Heating Initiative’s (AWHI) 2026 Excellence in Advanced Wa…</div>
+  <div class="article-meta">Dec 03, 2026  04:18 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/02/hyundais-next-santa-fe-2027-600-mile-range-erev/" target="_blank">Hyundai’s next Santa Fe is coming in 2027 with a 600-mile-range EREV</a></div>
+  <div class="article-summary">Hyundai will launch the new Santa Fe next year, which will include its first extended-range electric vehicle (EREV) option, promising a combined range of over 600 miles.
+
+Hyundai is launching the Santa Fe as its first EREV
+
+Behind the Tucson, the San…</div>
+  <div class="article-meta">Dec 03, 2026  01:38 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/02/another-volkswagen-group-ev-on-its-way-out-us/" target="_blank">Another Volkswagen Group EV is on its way out in the US</a></div>
+  <div class="article-summary">The Q4 e-tron, Audi’s most affordable electric SUV, has been discontinued for the 2027 model year.
+
+Audi Q4 e-tron discontinued in the US
+
+Audi first launched the Q4 e-tron in the US in late 2021 as a 2022 model year. It was essentially a more premiu…</div>
+  <div class="article-meta">Dec 02, 2026  23:51 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/02/tesla-spacex-terafab-merger-delay-asml-intel/" target="_blank">Terafab, Musk’s case for a Tesla-SpaceX merger, is already slipping</a></div>
+  <div class="article-summary">Terafab, the chip venture SpaceX and Tesla launched in March, is already behind schedule. Delivery of a key ASML lithography machine has been pushed back because the facility meant to house it isn’t ready, according to a new report fromThe Informatio…</div>
+  <div class="article-meta">Dec 02, 2026  23:11 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/world/2026/dec/03/swiss-body-found-hufi-glacier-switzerland-police-appeal" target="_blank">Swiss police appeal for help to solve mystery of body trapped in glacier for 70 years</a></div>
+  <div class="article-summary">A climber discovered a body on Switzerland's Hufi glacier, trapped for over 70 years and only now revealed as the ice recedes due to climate change. This stark find underscores the accelerating impact of global warming, as melting glaciers are beginning to expose long-hidden remnants of the past.</div>
+  <div class="article-meta">Dec 03, 2026  04:46 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🔬  Science & Research</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/02122026/no-lead-contamination-after-iowa-detonation/" target="_blank">Iowa Detonation Produced No Offsite Lead Contamination, Independent Researchers Say</a></div>
+  <div class="article-summary">Scientists at the University of Iowa say they’ve detected no airborne lead plume or deposited lead particles following a controversial detonation of nearly five tons of degraded explosives in southeast Iowa last week. The findings corroborate those r…</div>
+  <div class="article-meta">Dec 03, 2026  03:09 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/02/hawaii-imports-fuel-to-supplement-its-lone-oil-refinery/" target="_blank">Hawaii Imports Fuel to Supplement Its Lone Oil Refinery</a></div>
+  <div class="article-summary">Hawaii's sole oil refinery, Par Hawaii, is struggling to meet demand, forcing the state to import more fuel, particularly jet fuel, via maritime transport. This increased reliance on imported fossil fuels directly contributes to global greenhouse gas emissions, exacerbating the climate crisis.</div>
+  <div class="article-meta">Dec 03, 2026  07:35 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/02/misconceptions-about-freight-transport-growth/" target="_blank">Misconceptions About Freight Transport Growth</a></div>
+  <div class="article-summary">The prevailing belief that cheaper transport fuels freight growth is a misconception; in reality, it's the *demand* for goods that drives this expansion, with low prices merely enabling longer, global supply chains. This distinction is critical because addressing freight emissions requires tackling consumption patterns, not just transport costs, to achieve meaningful climate impact.</div>
+  <div class="article-meta">Dec 03, 2026  05:59 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/commentisfree/2026/dec/03/australia-housing-renting-summer-heat-health-electricity-power-bills-energy-efficient-homes" target="_blank">As an older woman living in social housing I'm dreading this first of many heatwaves – my bills can only stretch so far | Anonymous</a></div>
+  <div class="article-summary">As summer heats up and electricity prices rise, my life depends on keeping cool. Why does Australia make it so hard for renters?It’s the time of year again that I dread.I’m a woman in her 50s living in social housing in St Marys, in Western Sydney. M…</div>
+  <div class="article-meta">Dec 03, 2026  02:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/commentisfree/2026/dec/02/the-guardian-view-on-kemi-badenochs-covenant-a-death-certificate-for-moderate-conservatism" target="_blank">The Guardian view on Kemi Badenoch’s ‘covenant’: a death certificate for moderate Conservatism | Editorial</a></div>
+  <div class="article-summary">The Tory leader is mistaken if she thinks voters don’t already know that her party is dogmatically pro-Brexit and uninterested in tackling the climate crisisOpposition leaders always claim to be agents of change in their parties. Voters are not attra…</div>
+  <div class="article-meta">Dec 02, 2026  21:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/02/average-world-temperature-hits-2c-above-preindustrial-era" target="_blank">November first month ever where average world temperature was 2C above preindustrial era</a></div>
+  <div class="article-summary">Scientists say ‘deeply concerning’ figures may herald hotter planet unless fossil fuel emissions quickly phased outThe world has experienced its first month with an average temperature of more than 2C (3.6F) above the preindustrial era.November had a…</div>
+  <div class="article-meta">Dec 02, 2026  17:56 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Thursday, December 03, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
