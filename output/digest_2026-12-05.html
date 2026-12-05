@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Saturday, December 05, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">36</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">7</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 3 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:51%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 4 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 29 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">3</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/05122026/utah-cove-reservoir-dam-project-paused/" target="_blank">Federal Agency Pauses Controversial Dam Project on the Edge of Zion National Park</a></div>
+  <div class="article-summary">Federal regulators have halted a controversial dam project on the East Fork of the Virgin River near Zion National Park, a move that spares a vital tributary of the Colorado River from significant water diversion. This pause is critical for maintaining the ecological health and water security of the Colorado River Basin, which is already facing unprecedented drought stress.</div>
+  <div class="article-meta">Dec 05, 2026  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/05/france-seeks-to-terminate-feed-in-tariff-contracts-for-3-7-gw-of-solar/" target="_blank">France seeks to terminate feed-in tariff contracts for 3.7 GW of solar</a></div>
+  <div class="article-summary">The French government plans to prematurely terminate 20-year solar feed-in tariff contracts awarded under its 2006 and 2010 incentive schemes. The measure could affect 225,000 PV installations, including residential systems, with renewable energy ass…</div>
+  <div class="article-meta">Dec 05, 2026  11:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Carbon Brief</div>
+  <div class="article-title"><a href="https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification" target="_blank">IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification</a></div>
+  <div class="article-summary">The ongoing Hormuz crisis has triggered the “largest energy shock in history”, according to the International Energy Agency (IEA).
+
+Dr Fatih Birol, IEA executive director, tells Carbon Brief that the crisis is “turbocharging” electrification, despite…</div>
+  <div class="article-meta">Dec 04, 2026  18:13 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/05/motional-robotaxis-now-fully-driverless-on-uber-in-las-vegas/" target="_blank">Motional Robotaxis Now Fully Driverless on Uber in Las Vegas</a></div>
+  <div class="article-summary">Motional has launched fully driverless robotaxi service on Uber in Las Vegas, allowing riders to travel between hundreds of destinations across the city. This expansion marks a significant step towards widespread adoption of autonomous vehicles, which could eventually reduce emissions from personal car use and urban congestion.</div>
+  <div class="article-meta">Dec 05, 2026  16:45 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/05/we-can-prevent-a-solar-chernobyl/" target="_blank">‘We can prevent a solar Chernobyl’</a></div>
+  <div class="article-summary">AI-driven cyberattacks and geopolitical tensions pose a growing threat to solar assets in 2027, potentially leading to a "solar Chernobyl" that could cripple public trust in renewables. Experts urge immediate investment in robust cybersecurity and tighter remote access controls to safeguard PV infrastructure before a major incident occurs.</div>
+  <div class="article-meta">Dec 05, 2026  12:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/" target="_blank">Fraunhofer ISE says 2 GW of batteries could curb German power price spikes</a></div>
+  <div class="article-summary">Fraunhofer ISE says 2 GW of four-hour battery storage could have reduced Germany’s record day-ahead price to €660 ($715)/MWh during a period of low wind generation, highlighting the role of short-duration storage in managing price spikes.The postFrau…</div>
+  <div class="article-meta">Dec 05, 2026  12:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/05/chile-to-supply-japan-with-synthetic-gasoline-produced-from-green-hydrogen/" target="_blank">Chile to supply Japan with synthetic gasoline produced from green hydrogen</a></div>
+  <div class="article-summary">Chile's HIF and Japan's Idemitsu Kosan will collaborate to supply synthetic gasoline made from green hydrogen, produced at the Haru Oni plant in Magallanes. This partnership signals a significant step in scaling up green hydrogen production and its application in decarbonizing hard-to-abate sectors like transportation, offering a tangible pathway to reduce reliance on fossil fuels.</div>
+  <div class="article-meta">Dec 05, 2026  11:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/05/french-irish-interconnector-reaches-milestone-as-converter-station-goes-online/" target="_blank">French-Irish interconnector reaches milestone as converter station goes online</a></div>
+  <div class="article-summary">The converter station at the Irish end of the Celtic Interconnector project – a high-voltage direct-current (HVDC) cable linking the electricity grids of Ireland and France – has been energized, EirGrid has confirmed.
+
+The Irish grid operator describ…</div>
+  <div class="article-meta">Dec 05, 2026  10:30 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>💰  Climate Finance</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/05/standalone-pv-is-pretty-much-dead-in-germany/" target="_blank">‘Standalone PV is pretty much dead in Germany’</a></div>
+  <div class="article-summary">Germany's standalone solar power market is facing collapse due to plummeting capture prices, escalating financing costs, and regulatory instability. This shift necessitates a pivot towards hybrid power purchase agreements and battery storage for developers and IPPs to navigate the evolving European PV landscape.</div>
+  <div class="article-meta">Dec 05, 2026  13:00 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/society/2026/dec/05/nepal-survivor-tsunami-lost-home-livelihood" target="_blank">‘A flood without rain?’: A Nepal survivor on the ’tsunami’ that swept her home and livelihood away</a></div>
+  <div class="article-summary">A glacial flash flood, exacerbated by the climate crisis, obliterated Devaki Dahal's home and farmland in Kashitar, Nepal, leaving her facing profound uncertainty and loss. This devastating event underscores the immediate and severe threat of climate-driven disasters to livelihoods and food security, even in areas without direct rainfall.</div>
+  <div class="article-meta">Dec 05, 2026  12:39 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🔬  Science & Research</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/05122026/osprey-population-challenges/" target="_blank">Humans Once Rallied to Save Ospreys From DDT—but Fresh Challenges Loom</a></div>
+  <div class="article-summary">Decades after a successful campaign to ban DDT saved ospreys from extinction, these birds face new threats from habitat loss and pollution. This resurgence of challenges highlights the ongoing need for vigilance and action to protect vulnerable species and ecosystems from human-induced environmental damage.</div>
+  <div class="article-meta">Dec 05, 2026  12:55 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">3</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/04122026/illinois-power-act-stalls/" target="_blank">Negotiations Over Illinois Data Center Regulations Stall</a></div>
+  <div class="article-summary">Illinois lawmakers failed to pass legislation to regulate hyperscale data centers this week after negotiations stalled during the state’s veto session. The main bill in question, dubbed the POWER Act, seeks to curb massive data centers’ impacts on th…</div>
+  <div class="article-meta">Dec 05, 2026  03:07 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/world/2026/dec/04/french-police-arrest-climate-academic-andreas-malm" target="_blank">Swedish climate academic Andreas Malm expelled from France after arrest</a></div>
+  <div class="article-summary">Pro-Palestine activist and award-winning author was recently barred from entering the UKAndreas Malm, the Swedish climate academic and pro-Palestine activist who was recentlybarred from entering the UK, has been expelled from France after being detai…</div>
+  <div class="article-meta">Dec 04, 2026  20:33 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Climate Home News</div>
+  <div class="article-title"><a href="https://www.climatechangenews.com/2026/12/04/governments-delay-and-prepare-to-weaken-global-green-shipping-measures/" target="_blank">Governments delay and prepare to weaken global green shipping measures</a></div>
+  <div class="article-summary">Governments at the International Maritime Organisation (IMO) delayed the adoption of a series of measures to clean up emissions from global shipping until at least October 2027, which would push back its enforcement until January 2030. Last year, the…</div>
+  <div class="article-meta">Dec 04, 2026  19:40 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Saturday, December 05, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
