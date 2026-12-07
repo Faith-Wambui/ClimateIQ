@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Monday, December 07, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">38</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">7</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 2 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:50%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 2 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 34 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/07/bad-day-for-big-oil-as-big-evs-save-fortescue-500000-gallons-of-diesel-per-day/" target="_blank">Bad day for big oil as big EVs save Fortescue 500,000 gallons of diesel PER DAY</a></div>
+  <div class="article-summary">Fortescue Metals Group is aggressively electrifying its mining fleet, deploying massive electric excavators and haul trucks that could eliminate nearly 500,000 gallons of diesel consumption daily. This significant shift away from fossil fuels directly combats emissions from one of the most carbon-intensive industries, accelerating the transition to a cleaner energy future.</div>
+  <div class="article-meta">Dec 07, 2026  19:21 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/07/tesla-fsd-china-debut-pillars-red-lights-lawyers/" target="_blank">Tesla’s ‘Full Self-Driving’ goes viral in China after launch but for the wrong reasons</a></div>
+  <div class="article-summary">Tesla's "Full Self-Driving" launch in China was marred by viral videos showing crashes into guardrails, pillars, and even a detour onto a pedestrian street within days of release. This highlights significant safety and regulatory challenges for advanced driver-assistance systems, potentially slowing their adoption and raising concerns about public trust and the real-world effectiveness of AI in complex urban environments.</div>
+  <div class="article-meta">Dec 07, 2026  19:07 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/07/volkswagens-first-ev-ssp-wont-be-golf-after-all/" target="_blank">Volkswagen’s first EV on the SSP platform won’t be the Golf after all, but there’s more to it</a></div>
+  <div class="article-summary">Volkswagen is delaying its all-electric Golf, halting development to meet €300 million cost-cutting targets and instead focusing on a hybrid Mk9 gasoline version. This pivot, prioritizing immediate financial goals over a flagship EV launch, signals a more cautious approach to electrification amidst economic pressures, potentially slowing the transition away from internal combustion engines.</div>
+  <div class="article-meta">Dec 07, 2026  18:57 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/07/europes-hydrogen-needs-jump-2-7-times-when-cheaper-industrial-options-are-blocked/" target="_blank">Europe’s Hydrogen Needs Jump 2.7 Times When Cheaper Industrial Options Are Blocked</a></div>
+  <div class="article-summary">Europe's projected hydrogen demand for industry and transport could surge 2.7 times to over 5 million tons annually by 2050 if cheaper, alternative industrial options are restricted. This significant increase highlights the critical role of policy in shaping the continent's green hydrogen market and its potential to meet ambitious climate goals.</div>
+  <div class="article-meta">Dec 07, 2026  17:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/07/dont-miss-out-on-climate-xchanges-huge-ev-giveaway-in-its-11th-annual-raffle/" target="_blank">Don’t miss out on Climate XChange’s huge EV giveaway in its 11th Annual Raffle</a></div>
+  <div class="article-summary">Climate XChange is running a high-stakes EV raffle with a grand prize of up to $120,000 for a customized electric vehicle, aiming to accelerate the transition to cleaner transportation. This initiative matters by directly incentivizing the adoption of electric vehicles, a critical step in reducing carbon emissions from the transportation sector.</div>
+  <div class="article-meta">Dec 07, 2026  17:12 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>💰  Climate Finance</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/07/tesla-tsla-stock-crashes-spacex-merger-talks-end/" target="_blank">Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse</a></div>
+  <div class="article-summary">Tesla's stock plunged 10%, wiping out over $150 billion in market value, after merger talks with SpaceX collapsed due to disagreements on valuation. This significant market reaction underscores investor confidence in Tesla's standalone strategy and highlights the financial implications of such high-profile corporate maneuvers, rather than directly impacting climate action.</div>
+  <div class="article-meta">Dec 07, 2026  17:27 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🔬  Science & Research</h2>
+    <span class="category-count">4</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/australia-news/2026/dec/08/chevron-lng-pilbara-greenhouse-gas-footprint-methane-flaring-six-times-higher" target="_blank">Chevron’s LNG plant in WA burned off six times more gas than expected, FOI reveals</a></div>
+  <div class="article-summary">Documents show greenhouse gas footprint of Gorgon gas project off Pilbara coast significantly larger than estimated, while also releasing unburned methaneSign up for climate and environment editor Adam Morton’s free Clear Air newsletter hereA giant C…</div>
+  <div class="article-meta">Dec 07, 2026  17:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Nature Climate Change</div>
+  <div class="article-title"><a href="https://www.nature.com/articles/s41558-026-02788-6" target="_blank">Heat perceptions embodied in social media</a></div>
+  <div class="article-summary">Nature Climate Change, Published online: 07 December 2026;doi:10.1038/s41558-026-02788-6Heat exposure is commonly measured using physical indicators, but its effects are also felt through daily disruption and emotional responses. Now two studies offe…</div>
+  <div class="article-meta">Dec 07, 2026  03:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Nature Climate Change</div>
+  <div class="article-title"><a href="https://www.nature.com/articles/s41558-026-02826-3" target="_blank">Soil life in climate crediting</a></div>
+  <div class="article-summary">Nature Climate Change, Published online: 07 December 2026;doi:10.1038/s41558-026-02826-3Soil-carbon targets risk rewarding a measurable stock while neglecting the biodiversity and biological activity that sustain soil functions and resilience. Credit…</div>
+  <div class="article-meta">Dec 07, 2026  03:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Nature Climate Change</div>
+  <div class="article-title"><a href="https://www.nature.com/articles/s41558-026-02799-3" target="_blank">Attention–emotion signatures of urban heat perception</a></div>
+  <div class="article-summary">Nature Climate Change, Published online: 07 December 2026;doi:10.1038/s41558-026-02799-3Urban heat perceptions lack nuanced insight into emotional responses and contextual framing. This study develops an attention–emotion framework applied to social…</div>
+  <div class="article-meta">Dec 07, 2026  03:00 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/07/ai-is-upending-mathematics-and-physics-should-we-be-concerned/" target="_blank">AI Is Upending Mathematics And Physics. Should We Be Concerned?</a></div>
+  <div class="article-summary">AI's rapid advancement is poised to shatter current cryptographic security, a "bombshell" that could compromise financial and governmental systems by early next year. This disruption stems from AI's burgeoning ability to solve complex mathematical problems previously thought intractable, raising significant concerns about the stability of our digital infrastructure.</div>
+  <div class="article-meta">Dec 07, 2026  18:22 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/07/tesla-spacex-merger-sec-filing-final-maybe/" target="_blank">On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again</a></div>
+  <div class="article-summary">SpaceX and Tesla have officially terminated merger talks due to disagreements over valuation, ending speculation about a potential combination of the two Elon Musk-led companies. This decision means Tesla will continue to operate independently, without the potential financial backing or operational integration that a merger with SpaceX might have provided.</div>
+  <div class="article-meta">Dec 07, 2026  17:55 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/commentisfree/2026/dec/07/expecting-a-baby-in-a-climate-crisis-jess-harwood" target="_blank">I'm expecting a baby this summer. Is that wrong, given the climate crisis? | Jess Harwood</a></div>
+  <div class="article-summary">Rather than despair, I have been seeking some wisdom from othersNothing makes me feel angrier about those in power driving the climate crisis than extreme heat. During the latest heatwave, I’ve been hot, cranky and also pregnant. The higher body temp…</div>
+  <div class="article-meta">Dec 07, 2026  17:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Climate Home News</div>
+  <div class="article-title"><a href="https://www.climatechangenews.com/2026/12/07/for-the-marshall-islands-no-cop-deal-was-better-than-a-bad-deal/" target="_blank">For the Marshall Islands, no COP deal was better than a bad deal</a></div>
+  <div class="article-summary">Governments delay and prepare to weaken global green shipping measures
+
+A major UN plan to cut shipping emissions is set to be softened in the face of intense pressure, with its adoption pushed back until at least October 2027
+
+IPCC agrees 2027 budge…</div>
+  <div class="article-meta">Dec 07, 2026  13:46 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/07122026/inside-climate-podcast-pennsylvania-abandoned-wells/" target="_blank">Abandoned</a></div>
+  <div class="article-summary">Welcome to Inside Climate, a podcast from the staff of Inside Climate News. The American oil industry traces its roots to western Pennsylvania. It brought a specific kind of development to the region but also left behind hundreds of thousands of sinc…</div>
+  <div class="article-meta">Dec 07, 2026  13:30 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Monday, December 07, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>

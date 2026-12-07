@@ -1,0 +1,136 @@
+============================================================
+DAILY CLIMATE NEWS DIGEST — Monday, December 07, 2026
+============================================================
+
+🌍 Today's Climate News Digest
+
+Here is your curated selection of today's most important climate stories.
+
+============================================================
+⚡  CLEAN TECHNOLOGY  (5 articles)
+============================================================
+
+▸ Bad day for big oil as big EVs save Fortescue 500,000 gallons of diesel PER DAY
+  Source : Electrek
+  Link   : https://electrek.co/2026/12/07/bad-day-for-big-oil-as-big-evs-save-fortescue-500000-gallons-of-diesel-per-day/
+  Date   : Dec 07, 2026  19:21 EAT
+  Summary: Fortescue Metals Group is aggressively electrifying its mining fleet, deploying massive electric excavators and haul trucks that could eliminate nearly 500,000 gallons of diesel consumption daily. This significant shift away from fossil fuels directly combats emissions from one of the most carbon-intensive industries, accelerating the transition to a cleaner energy future.
+
+
+▸ Tesla’s ‘Full Self-Driving’ goes viral in China after launch but for the wrong reasons
+  Source : Electrek
+  Link   : https://electrek.co/2026/12/07/tesla-fsd-china-debut-pillars-red-lights-lawyers/
+  Date   : Dec 07, 2026  19:07 EAT
+  Summary: Tesla's "Full Self-Driving" launch in China was marred by viral videos showing crashes into guardrails, pillars, and even a detour onto a pedestrian street within days of release. This highlights significant safety and regulatory challenges for advanced driver-assistance systems, potentially slowing their adoption and raising concerns about public trust and the real-world effectiveness of AI in complex urban environments.
+
+
+▸ Volkswagen’s first EV on the SSP platform won’t be the Golf after all, but there’s more to it
+  Source : Electrek
+  Link   : https://electrek.co/2026/12/07/volkswagens-first-ev-ssp-wont-be-golf-after-all/
+  Date   : Dec 07, 2026  18:57 EAT
+  Summary: Volkswagen is delaying its all-electric Golf, halting development to meet €300 million cost-cutting targets and instead focusing on a hybrid Mk9 gasoline version. This pivot, prioritizing immediate financial goals over a flagship EV launch, signals a more cautious approach to electrification amidst economic pressures, potentially slowing the transition away from internal combustion engines.
+
+
+▸ Europe’s Hydrogen Needs Jump 2.7 Times When Cheaper Industrial Options Are Blocked
+  Source : CleanTechnica
+  Link   : https://cleantechnica.com/2026/12/07/europes-hydrogen-needs-jump-2-7-times-when-cheaper-industrial-options-are-blocked/
+  Date   : Dec 07, 2026  17:30 EAT
+  Summary: Europe's projected hydrogen demand for industry and transport could surge 2.7 times to over 5 million tons annually by 2050 if cheaper, alternative industrial options are restricted. This significant increase highlights the critical role of policy in shaping the continent's green hydrogen market and its potential to meet ambitious climate goals.
+
+
+▸ Don’t miss out on Climate XChange’s huge EV giveaway in its 11th Annual Raffle
+  Source : Electrek
+  Link   : https://electrek.co/2026/12/07/dont-miss-out-on-climate-xchanges-huge-ev-giveaway-in-its-11th-annual-raffle/
+  Date   : Dec 07, 2026  17:12 EAT
+  Summary: Climate XChange is running a high-stakes EV raffle with a grand prize of up to $120,000 for a customized electric vehicle, aiming to accelerate the transition to cleaner transportation. This initiative matters by directly incentivizing the adoption of electric vehicles, a critical step in reducing carbon emissions from the transportation sector.
+
+
+============================================================
+💰  CLIMATE FINANCE  (1 articles)
+============================================================
+
+▸ Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse
+  Source : Electrek
+  Link   : https://electrek.co/2026/12/07/tesla-tsla-stock-crashes-spacex-merger-talks-end/
+  Date   : Dec 07, 2026  17:27 EAT
+  Summary: Tesla's stock plunged 10%, wiping out over $150 billion in market value, after merger talks with SpaceX collapsed due to disagreements on valuation. This significant market reaction underscores investor confidence in Tesla's standalone strategy and highlights the financial implications of such high-profile corporate maneuvers, rather than directly impacting climate action.
+
+
+============================================================
+🔬  SCIENCE & RESEARCH  (4 articles)
+============================================================
+
+▸ Chevron’s LNG plant in WA burned off six times more gas than expected, FOI reveals
+  Source : The Guardian – Climate
+  Link   : https://www.theguardian.com/australia-news/2026/dec/08/chevron-lng-pilbara-greenhouse-gas-footprint-methane-flaring-six-times-higher
+  Date   : Dec 07, 2026  17:00 EAT
+  Summary: Documents show greenhouse gas footprint of Gorgon gas project off Pilbara coast significantly larger than estimated, while also releasing unburned methaneSign up for climate and environment editor Adam Morton’s free Clear Air newsletter hereA giant C…
+
+
+▸ Heat perceptions embodied in social media
+  Source : Nature Climate Change
+  Link   : https://www.nature.com/articles/s41558-026-02788-6
+  Date   : Dec 07, 2026  03:00 EAT
+  Summary: Nature Climate Change, Published online: 07 December 2026;doi:10.1038/s41558-026-02788-6Heat exposure is commonly measured using physical indicators, but its effects are also felt through daily disruption and emotional responses. Now two studies offe…
+
+
+▸ Soil life in climate crediting
+  Source : Nature Climate Change
+  Link   : https://www.nature.com/articles/s41558-026-02826-3
+  Date   : Dec 07, 2026  03:00 EAT
+  Summary: Nature Climate Change, Published online: 07 December 2026;doi:10.1038/s41558-026-02826-3Soil-carbon targets risk rewarding a measurable stock while neglecting the biodiversity and biological activity that sustain soil functions and resilience. Credit…
+
+
+▸ Attention–emotion signatures of urban heat perception
+  Source : Nature Climate Change
+  Link   : https://www.nature.com/articles/s41558-026-02799-3
+  Date   : Dec 07, 2026  03:00 EAT
+  Summary: Nature Climate Change, Published online: 07 December 2026;doi:10.1038/s41558-026-02799-3Urban heat perceptions lack nuanced insight into emotional responses and contextual framing. This study develops an attention–emotion framework applied to social…
+
+
+============================================================
+🌐  GENERAL CLIMATE NEWS  (5 articles)
+============================================================
+
+▸ AI Is Upending Mathematics And Physics. Should We Be Concerned?
+  Source : CleanTechnica
+  Link   : https://cleantechnica.com/2026/12/07/ai-is-upending-mathematics-and-physics-should-we-be-concerned/
+  Date   : Dec 07, 2026  18:22 EAT
+  Summary: AI's rapid advancement is poised to shatter current cryptographic security, a "bombshell" that could compromise financial and governmental systems by early next year. This disruption stems from AI's burgeoning ability to solve complex mathematical problems previously thought intractable, raising significant concerns about the stability of our digital infrastructure.
+
+
+▸ On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again
+  Source : CleanTechnica
+  Link   : https://cleantechnica.com/2026/12/07/tesla-spacex-merger-sec-filing-final-maybe/
+  Date   : Dec 07, 2026  17:55 EAT
+  Summary: SpaceX and Tesla have officially terminated merger talks due to disagreements over valuation, ending speculation about a potential combination of the two Elon Musk-led companies. This decision means Tesla will continue to operate independently, without the potential financial backing or operational integration that a merger with SpaceX might have provided.
+
+
+▸ I'm expecting a baby this summer. Is that wrong, given the climate crisis? | Jess Harwood
+  Source : The Guardian – Climate
+  Link   : https://www.theguardian.com/commentisfree/2026/dec/07/expecting-a-baby-in-a-climate-crisis-jess-harwood
+  Date   : Dec 07, 2026  17:00 EAT
+  Summary: Rather than despair, I have been seeking some wisdom from othersNothing makes me feel angrier about those in power driving the climate crisis than extreme heat. During the latest heatwave, I’ve been hot, cranky and also pregnant. The higher body temp…
+
+
+▸ For the Marshall Islands, no COP deal was better than a bad deal
+  Source : Climate Home News
+  Link   : https://www.climatechangenews.com/2026/12/07/for-the-marshall-islands-no-cop-deal-was-better-than-a-bad-deal/
+  Date   : Dec 07, 2026  13:46 EAT
+  Summary: Governments delay and prepare to weaken global green shipping measures
+
+A major UN plan to cut shipping emissions is set to be softened in the face of intense pressure, with its adoption pushed back until at least October 2027
+
+IPCC agrees 2027 budge…
+
+
+▸ Abandoned
+  Source : Inside Climate News
+  Link   : https://insideclimatenews.org/news/07122026/inside-climate-podcast-pennsylvania-abandoned-wells/
+  Date   : Dec 07, 2026  13:30 EAT
+  Summary: Welcome to Inside Climate, a podcast from the staff of Inside Climate News. The American oil industry traces its roots to western Pennsylvania. It brought a specific kind of development to the region but also left behind hundreds of thousands of sinc…
+
+
+============================================================
+Generated by AI Climate News Aggregator
+Articles: 38  |  Sources: 7  |  Topics: 4
