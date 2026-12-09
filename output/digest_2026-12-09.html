@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Wednesday, December 09, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">38</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 1 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:52%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 3 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 34 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">2</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/09/germany-expects-renewables-to-supply-59-of-electricity-in-2026-2/" target="_blank">Germany expects renewables to supply 59% of electricity in 2026</a></div>
+  <div class="article-summary">Germany anticipates a significant leap in its clean energy transition, projecting renewables to power 59% of its electricity by 2026, driven by a 7.9% annual increase in generation to 314.5 TWh. This surge, fueled by a substantial 18.5 GW expansion in solar capacity, signals a crucial acceleration in the nation's decarbonization efforts and its commitment to meeting climate targets.</div>
+  <div class="article-meta">Dec 09, 2026  18:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Carbon Brief</div>
+  <div class="article-title"><a href="https://www.carbonbrief.org/seeking-new-fossil-fuel-imports-after-hormuz-like-stockholm-syndrome-says-ieas-birol" target="_blank">Seeking new fossil-fuel imports after Hormuz ‘like Stockholm syndrome’, says IEA’s Birol</a></div>
+  <div class="article-summary">Seeking new fossil-fuel imports after Hormuz ‘like Stockholm syndrome’, says IEA’s Birol
+
+Fossil-fuel importing nations looking for new oil-and-gas supplies from volatile international markets in the wake of the Hormuz crisis “reminds me of Stockholm…</div>
+  <div class="article-meta">Dec 09, 2026  13:22 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/09/byds-new-tang-suv-launch-drone-from-its-roof/" target="_blank">BYD’s new Tang SUV can launch a drone from its roof</a></div>
+  <div class="article-summary">BYD's new Tang SUV now offers an integrated drone system, allowing drivers to launch and control aerial photography directly from the vehicle's infotainment system. While this innovation enhances user experience, it represents a distraction from the critical need for automakers to focus on reducing the carbon footprint of their manufacturing and supply chains.</div>
+  <div class="article-meta">Dec 09, 2026  21:03 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/09/rivian-unveils-d2-its-lidar-equipped-uber-set-to-debut-in-2028/" target="_blank">Rivian unveils D2, its lidar-equipped Uber set to debut in 2028</a></div>
+  <div class="article-summary">Rivian has unveiled the D2, a purpose-built, lidar-equipped driverless rideshare vehicle set to debut on Uber's network in San Francisco and Miami by 2028. This strategic move into autonomous ride-hailing, with a focus on user experience and practical design, signals a significant shift in the EV market towards scalable, dedicated mobility solutions.</div>
+  <div class="article-meta">Dec 09, 2026  19:50 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/09/rivians-point-to-point-autonomy-is-shockingly-close-to-tesla-fsd/" target="_blank">Rivian’s Point-to-Point autonomy is shockingly close to Tesla FSD</a></div>
+  <div class="article-summary">Rivian's new "Point to Point" autonomy system is now available, demonstrating impressive capabilities comparable to Tesla's Full Self-Driving and even exceeding it in driving smoothness and user interface. This advancement in driver-assistance technology, which handles complex navigation from start to finish, signifies a significant leap for Rivian and signals increased competition in the electric vehicle autonomy space, potentially accelerating the adoption of more sophisticated in-car technology.</div>
+  <div class="article-meta">Dec 09, 2026  19:48 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/09/tesla-megapack-netherlands-mufasa-1-4-gwh-battery/" target="_blank">Tesla is installing 372 Megapacks in a 1.4 GWh Dutch grid battery</a></div>
+  <div class="article-summary">The Netherlands is deploying its largest grid battery in Vlissingen, featuring 372 Tesla Megapacks with a 1.4 GWh capacity, set to go live in 2027. This significant investment in energy storage, managed entirely by Tesla, underscores the critical role of advanced battery technology in stabilizing grids and accelerating the transition to renewable energy sources.</div>
+  <div class="article-meta">Dec 09, 2026  18:35 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/09/hyundai-santa-fe-sharp-new-look-high-tech-interior-images/" target="_blank">Hyundai gives the Santa Fe a sharp new look and high-tech interior [Images]</a></div>
+  <div class="article-summary">Hyundai has unveiled a ruggedly redesigned Santa Fe SUV, featuring a high-tech interior and an upcoming Extended-Range Electric Vehicle (EREV) model promising over 600 miles of range. This push for electrified options, like the Santa Fe EREV built in Alabama, signals Hyundai's commitment to its strategy of launching over 100 new or refreshed vehicles globally by 2030, directly impacting the automotive industry's transition towards lower-emission transportation.</div>
+  <div class="article-meta">Dec 09, 2026  18:15 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🔬  Science & Research</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/09/387802/" target="_blank">Stress Testing Our Climate Future</a></div>
+  <div class="article-summary">There is a Calvin and Hobbes cartoon that shows Calvin telling Hobbes, his imaginary tiger friend, “‘Live for the moment’ is my motto. You never know how long you’ve got. You could step into the road tomorrow and WHAM! You get hit by a cement truck.…</div>
+  <div class="article-meta">Dec 09, 2026  17:53 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/09/bos-optimizing-costs/" target="_blank">BoS: Optimizing costs</a></div>
+  <div class="article-summary">The new issue of pv magazine Global is out now!
+
+Available in print and digital – get your copy today!
+
+Book your 2027 advertising opportunities now!
+
+Amplify your brand presence with the leading trade media platform for the solar and storage industr…</div>
+  <div class="article-meta">Dec 09, 2026  20:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/09/is-wild-tesla-valuation-the-reason-tesla-spacex-arent-merging-or-spacexs/" target="_blank">Is Tesla’s Sky-High Valuation The Reason Tesla & SpaceX Aren’t Merging? Or Is It SpaceX’s?</a></div>
+  <div class="article-summary">Foolishly, apparently, I wrote on Sunday that I couldn’t see the Tesla–SpaceX merger not going through. That’s what Elon Musk wanted, and Elon typically gets his way at the companies he runs. Yes, he was supposedly not aware at all of the details of…</div>
+  <div class="article-meta">Dec 09, 2026  17:55 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/business/grogonomics/2026/dec/10/labor-greenhouse-gas-emissions-report-climate-global-heating-coal-australia" target="_blank">Labor’s latest dire emissions data has been quietly buried. A look at the absurd figures shows why</a></div>
+  <div class="article-summary">If emissions reduce at the languid pace they have in the past year, we can kiss goodbye to net zero by 2050 – in fact, we won’t even get there this centuryEvery three months the government releases the quarterly greenhouse gas emissions data. And eve…</div>
+  <div class="article-meta">Dec 09, 2026  17:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/09/carbon-emissions-hit-record-high-2025-coal-gas" target="_blank">Global carbon emissions from fossil fuel companies hit record high last year, data shows</a></div>
+  <div class="article-summary">Emissions from burning and producing gas had risen by more than 10% since 2015 and coal use also grew, study findsGlobal carbon emissions from fossil fuel majors were the highest ever recorded last year, new data has shown, with emissions from burnin…</div>
+  <div class="article-meta">Dec 09, 2026  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/09122026/oregon-sea-otter-reintroduction/" target="_blank">Sea Otters Could Help Restore Oregon’s Kelp Forests. But Crab Fishers Have Concerns.</a></div>
+  <div class="article-summary">NEWPORT, Ore.—Sea otters are hard to avoid in this coastal city. You’ll find them depicted in public sculptures, gracing gift shop windows and appearing on an array of postcards. Eight miles to the north, the unincorporated community of Otter Rock si…</div>
+  <div class="article-meta">Dec 09, 2026  13:00 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Wednesday, December 09, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
