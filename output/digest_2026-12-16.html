@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Wednesday, December 16, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">40</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 2 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:56%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 9 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 29 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">4</span>
+  </div>
+  <div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/15/washington-adopts-commercial-energy-code-amendments-advancing-electrification-affordability/" target="_blank">Washington Adopts Commercial Energy Code Amendments, Advancing Electrification & Affordability</a></div>
+  <div class="article-summary">Washington State just mandated that all new commercial buildings and major renovations must install heat pumps instead of traditional air conditioners, a move making it the second state to adopt this electrification policy. This significant shift will drive down building emissions and energy costs by promoting cleaner, more efficient heating and cooling technologies across the state.</div>
+  <div class="article-meta">Dec 16, 2026  02:55 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/15/op-ed-detroit-is-asking-congress-to-block-cars-coming-from-beijing-but-why/" target="_blank">Op-Ed: Detroit is Asking Congress to Block Cars Coming from Beijing, But Why?</a></div>
+  <div class="article-summary">Detroit is lobbying Congress to block Chinese electric vehicle imports, fearing they'll undercut domestic automakers. This move highlights a critical global tension: while the US aims to protect its auto industry, it risks hindering the widespread adoption of EVs, a key component in the fight against climate change.</div>
+  <div class="article-meta">Dec 16, 2026  02:48 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/15/scotland-oppose-burnham-plans-cut-uk-electric-vehicle-targets" target="_blank">SNP stands in way of Burnham’s plan to water down UK electric vehicle target</a></div>
+  <div class="article-summary">Exclusive: Proposals hang in the balance as they need approval from all UK legislatures to take effectAndy Burnham’s plans to cut the UK’s electric vehicle targets have been left in the balance after the Scottish government decided to oppose them, pu…</div>
+  <div class="article-meta">Dec 15, 2026  21:40 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Carbon Brief</div>
+  <div class="article-title"><a href="https://www.carbonbrief.org/qa-why-china-is-joining-corsia-and-what-it-means-for-aviation-emissions" target="_blank">Q&A: Why China is joining ‘Corsia’ – and what it means for aviation emissions</a></div>
+  <div class="article-summary">By:
+
+China’s aviation regulator has announced that the country will participate in global efforts to offset international flight emissions in 2027-2029.
+
+The statement from the Civil Aviation Administration of China (CAAC) follows a speech from China…</div>
+  <div class="article-meta">Dec 15, 2026  20:10 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/15/hyundais-next-kona-electric/" target="_blank">Hyundai’s next Kona could bring back the electric version after all</a></div>
+  <div class="article-summary">Hyundai's next-generation Kona, codenamed "SX3," is set for a complete overhaul with a rugged, SUV-like design and advanced tech, potentially bringing back the electric version by September 2027. This signals a renewed commitment to electrification, crucial for automakers aiming to meet increasingly stringent emissions targets and capture market share in the growing EV segment.</div>
+  <div class="article-meta">Dec 16, 2026  01:09 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/15/rivians-r2-just-got-6000-cheaper-and-more-range/" target="_blank">Rivian’s R2 just got $6,000 cheaper – and more range</a></div>
+  <div class="article-summary">Rivian is now offering a $51,990 R2 Premium model with a 345-mile range, making electric vehicles more accessible and extending their practical usability. This move by Rivian, a key player in the EV market, signals a growing trend towards more affordable and longer-range options, crucial for accelerating the transition away from fossil fuels.</div>
+  <div class="article-meta">Dec 16, 2026  00:25 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/15/mercedes-amgs-new-electric-suv-images/" target="_blank">Mercedes-AMG’s new electric SUV is anything but your typical family hauler [Images]</a></div>
+  <div class="article-summary">Mercedes-AMG has unveiled its new electric GLC 53 SUV, boasting up to 671 hp and a 3.3-second 0-60 mph time, signaling a shift towards high-performance electric vehicles that could accelerate consumer adoption of EVs. This development is significant as it demonstrates that electrification doesn't necessitate sacrificing exhilarating driving experiences, potentially influencing broader market trends and emissions reduction efforts.</div>
+  <div class="article-meta">Dec 16, 2026  00:02 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/15/this-adorable-new-16k-electric-mini-pickup-truck-is-actually-street-legal/" target="_blank">This adorable new $16k electric mini pickup truck is actually street legal</a></div>
+  <div class="article-summary">Micro is launching the $16,000 Microverdi, a modular electric mini-truck and SUV, with production slated for late 2027. This compact, street-legal vehicle offers interchangeable configurations and up to 124 miles of range, presenting a new, versatile, and potentially lower-emission option for personal transport and light utility.</div>
+  <div class="article-meta">Dec 15, 2026  22:49 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/15/bmws-new-i3-touring-leaks-patent-filing/" target="_blank">BMW’s new i3 Touring leaks in a patent filing</a></div>
+  <div class="article-summary">BMW's i3 Touring wagon has been revealed through patent filings, showcasing its production design based on the long-range Neue Klasse platform. This expanded electric vehicle offering, while likely sacrificing some range for utility, signals BMW's continued commitment to electrifying its luxury lineup and providing consumers with more versatile EV options.</div>
+  <div class="article-meta">Dec 15, 2026  22:06 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/15/widow-shares-ballad-on-18th-anniversary-of-kingston-coal-ash-spill-tva-continues-burning-coal/" target="_blank">Widow Shares Ballad on 18th Anniversary of Kingston Coal Ash Spill, TVA Continues Burning Coal</a></div>
+  <div class="article-summary">Eighteen years after the catastrophic Kingston coal ash spill, the Tennessee Valley Authority (TVA) continues to burn coal, highlighting the ongoing environmental risks associated with fossil fuels. This disaster, the largest industrial spill in U.S. history, serves as a stark reminder of the long-term consequences of coal ash contamination and the urgent need for cleaner energy alternatives.</div>
+  <div class="article-meta">Dec 16, 2026  02:30 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/world/2026/dec/15/eskimo-curlew-extinct-bird" target="_blank">Eskimo curlew becomes first Canadian bird to be declared extinct in 100 years</a></div>
+  <div class="article-summary">Species once numbered in the hundreds of thousands and found in western Canada and Alaska is now globally extinctThe Eskimo curlew has been declared globally extinct by authorities in Canada, the first such confirmation of an extinction of a Canadian…</div>
+  <div class="article-meta">Dec 15, 2026  20:31 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/us-news/ng-interactive/2026/dec/15/epa-shutting-down-web-archive" target="_blank">US environment agency shutting down key tool to fight climate crisis and pollution</a></div>
+  <div class="article-summary">Researchers, historians and activists are calling on EPA to reverse its decision to ‘retire’ huge public archive of recordsThe US Environmental Protection Agency (EPA) is planning to shut down a huge public archive of records that chronicles decades…</div>
+  <div class="article-meta">Dec 15, 2026  19:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/society/2026/dec/15/guardian-telethon-charity-appeal-donations" target="_blank">Guardian telethon helps push charity appeal donations beyond £250,000</a></div>
+  <div class="article-summary">Readers call team of journalists with donations to help poorer communities devastated by floods, drought and firesDonate to the charity appeal hereMore than £250,000 has been raised so far by generous readers for this year’sannual Guardian charity ap…</div>
+  <div class="article-meta">Dec 15, 2026  18:01 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/15122026/we-can-pull-off-climate-solutions/" target="_blank">We Can Pull Off Climate Solutions</a></div>
+  <div class="article-summary">The Earth is heating up, species are going extinct and floods and fires are more destructive now than ever before. It can be hard to keep up with all of the novel ways in which climate change is mutating and the millions of lives it impacts. It’s und…</div>
+  <div class="article-meta">Dec 15, 2026  16:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/commentisfree/2026/dec/15/britain-financial-crisis-save-cuts-climate-employment-defence-health" target="_blank">In this time of financial crisis, there is a simple way for Britain to save millions. We must focus on it | Minouche Shafik</a></div>
+  <div class="article-summary">We pay dearly for short-termism and cuts on climate, employment, defence and health. Prevention isn’t just better than cure  – it’s vastly cheaperChancellor John Healey did something bold in his budget – he created a new category ofpublic spending fo…</div>
+  <div class="article-meta">Dec 15, 2026  13:00 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Wednesday, December 16, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
