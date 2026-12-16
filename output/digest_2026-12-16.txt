@@ -7,130 +7,126 @@ DAILY CLIMATE NEWS DIGEST — Wednesday, December 16, 2026
 Here is your curated selection of today's most important climate stories.
 
 ============================================================
-🏛️  POLICY & REGULATION  (4 articles)
+🏛️  POLICY & REGULATION  (3 articles)
 ============================================================
 
-▸ Washington Adopts Commercial Energy Code Amendments, Advancing Electrification & Affordability
-  Source : CleanTechnica
-  Link   : https://cleantechnica.com/2026/12/15/washington-adopts-commercial-energy-code-amendments-advancing-electrification-affordability/
-  Date   : Dec 16, 2026  02:55 EAT
-  Summary: Washington State just mandated that all new commercial buildings and major renovations must install heat pumps instead of traditional air conditioners, a move making it the second state to adopt this electrification policy. This significant shift will drive down building emissions and energy costs by promoting cleaner, more efficient heating and cooling technologies across the state.
+▸ Philippines nears halfway mark of 10 GW fast-track power program
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/16/philippines-nears-halfway-mark-of-10-gw-fast-track-power-program/
+  Date   : Dec 16, 2026  18:45 EAT
+  Summary: The Philippines has activated 4.24 GW of new power capacity, with renewables making up 3.53 GW, bringing it close to the halfway point of its 10 GW fast-track energy program. This significant build-out of clean energy is a crucial step in the nation's transition away from fossil fuels and towards a more sustainable energy future.
 
 
-▸ Op-Ed: Detroit is Asking Congress to Block Cars Coming from Beijing, But Why?
-  Source : CleanTechnica
-  Link   : https://cleantechnica.com/2026/12/15/op-ed-detroit-is-asking-congress-to-block-cars-coming-from-beijing-but-why/
-  Date   : Dec 16, 2026  02:48 EAT
-  Summary: Detroit is lobbying Congress to block Chinese electric vehicle imports, fearing they'll undercut domestic automakers. This move highlights a critical global tension: while the US aims to protect its auto industry, it risks hindering the widespread adoption of EVs, a key component in the fight against climate change.
+▸ Thailand raises residential solar rebates by 50%, lowers minimum system size
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/16/thailand-raises-residential-solar-rebates-by-50-lowers-minimum-system-size/
+  Date   : Dec 16, 2026  16:33 EAT
+  Summary: Thailand is boosting its residential solar rebates by 50% to THB 75,000 and lowering the minimum system size to 3 kW, aiming to significantly accelerate the adoption of rooftop solar and distributed renewable energy. This move is crucial for Thailand to meet its ambitious 10 GW residential solar target and advance its clean energy transition.
 
 
-▸ SNP stands in way of Burnham’s plan to water down UK electric vehicle target
-  Source : The Guardian – Climate
-  Link   : https://www.theguardian.com/environment/2026/dec/15/scotland-oppose-burnham-plans-cut-uk-electric-vehicle-targets
-  Date   : Dec 15, 2026  21:40 EAT
-  Summary: Exclusive: Proposals hang in the balance as they need approval from all UK legislatures to take effectAndy Burnham’s plans to cut the UK’s electric vehicle targets have been left in the balance after the Scottish government decided to oppose them, pu…
-
-
-▸ Q&A: Why China is joining ‘Corsia’ – and what it means for aviation emissions
-  Source : Carbon Brief
-  Link   : https://www.carbonbrief.org/qa-why-china-is-joining-corsia-and-what-it-means-for-aviation-emissions
-  Date   : Dec 15, 2026  20:10 EAT
-  Summary: By:
-
-China’s aviation regulator has announced that the country will participate in global efforts to offset international flight emissions in 2027-2029.
-
-The statement from the Civil Aviation Administration of China (CAAC) follows a speech from China…
+▸ Ukraine, Hungary introduce cross-border electricity auctions
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/16/ukraine-hungary-introduce-cross-border-electricity-auctions/
+  Date   : Dec 16, 2026  16:18 EAT
+  Summary: The auctions allow market participants to secure hourly cross-border transmission rights between Ukraine and Hungary. They follow equivalent auctions between Ukraine and Slovakia that commenced last month.The postUkraine, Hungary introduce cross-bord…
 
 
 ============================================================
 ⚡  CLEAN TECHNOLOGY  (5 articles)
 ============================================================
 
-▸ Hyundai’s next Kona could bring back the electric version after all
+▸ Hyundai unveils the new Santa Fe, which will soon get a 600-mile extended-range EV
   Source : Electrek
-  Link   : https://electrek.co/2026/12/15/hyundais-next-kona-electric/
-  Date   : Dec 16, 2026  01:09 EAT
-  Summary: Hyundai's next-generation Kona, codenamed "SX3," is set for a complete overhaul with a rugged, SUV-like design and advanced tech, potentially bringing back the electric version by September 2027. This signals a renewed commitment to electrification, crucial for automakers aiming to meet increasingly stringent emissions targets and capture market share in the growing EV segment.
+  Link   : https://electrek.co/2026/12/16/hyundai-unveils-new-santa-fe-soon-get-600-mile-extended-range-ev/
+  Date   : Dec 16, 2026  18:45 EAT
+  Summary: Hyundai's redesigned Santa Fe SUV will introduce a groundbreaking 600-mile extended-range EV option in 2027, significantly boosting EV practicality for consumers. This move signals a critical step towards wider EV adoption by addressing range anxiety for longer journeys.
 
 
-▸ Rivian’s R2 just got $6,000 cheaper – and more range
-  Source : Electrek
-  Link   : https://electrek.co/2026/12/15/rivians-r2-just-got-6000-cheaper-and-more-range/
-  Date   : Dec 16, 2026  00:25 EAT
-  Summary: Rivian is now offering a $51,990 R2 Premium model with a 345-mile range, making electric vehicles more accessible and extending their practical usability. This move by Rivian, a key player in the EV market, signals a growing trend towards more affordable and longer-range options, crucial for accelerating the transition away from fossil fuels.
+▸ Aurys develops 3.2 mm hail-resistant solar glass
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/16/aurys-develops-3-2-mm-hail-resistant-solar-glass/
+  Date   : Dec 16, 2026  17:50 EAT
+  Summary: French manufacturer Aurys has launched OStorm Resist Solar, a 3.2 mm tempered glass for solar panels that withstands 50 mm hailstones, double the industry standard. This innovation is crucial for maintaining solar energy infrastructure resilience in increasingly extreme weather events, ensuring continued clean energy generation.
 
 
-▸ Mercedes-AMG’s new electric SUV is anything but your typical family hauler [Images]
-  Source : Electrek
-  Link   : https://electrek.co/2026/12/15/mercedes-amgs-new-electric-suv-images/
-  Date   : Dec 16, 2026  00:02 EAT
-  Summary: Mercedes-AMG has unveiled its new electric GLC 53 SUV, boasting up to 671 hp and a 3.3-second 0-60 mph time, signaling a shift towards high-performance electric vehicles that could accelerate consumer adoption of EVs. This development is significant as it demonstrates that electrification doesn't necessitate sacrificing exhilarating driving experiences, potentially influencing broader market trends and emissions reduction efforts.
-
-
-▸ This adorable new $16k electric mini pickup truck is actually street legal
-  Source : Electrek
-  Link   : https://electrek.co/2026/12/15/this-adorable-new-16k-electric-mini-pickup-truck-is-actually-street-legal/
-  Date   : Dec 15, 2026  22:49 EAT
-  Summary: Micro is launching the $16,000 Microverdi, a modular electric mini-truck and SUV, with production slated for late 2027. This compact, street-legal vehicle offers interchangeable configurations and up to 124 miles of range, presenting a new, versatile, and potentially lower-emission option for personal transport and light utility.
-
-
-▸ BMW’s new i3 Touring leaks in a patent filing
-  Source : Electrek
-  Link   : https://electrek.co/2026/12/15/bmws-new-i3-touring-leaks-patent-filing/
-  Date   : Dec 15, 2026  22:06 EAT
-  Summary: BMW's i3 Touring wagon has been revealed through patent filings, showcasing its production design based on the long-range Neue Klasse platform. This expanded electric vehicle offering, while likely sacrificing some range for utility, signals BMW's continued commitment to electrifying its luxury lineup and providing consumers with more versatile EV options.
-
-
-============================================================
-🌪️  DISASTERS & EXTREME WEATHER  (1 articles)
-============================================================
-
-▸ Widow Shares Ballad on 18th Anniversary of Kingston Coal Ash Spill, TVA Continues Burning Coal
+▸ Key Barriers to the Electrification of European Ports & Airports
   Source : CleanTechnica
-  Link   : https://cleantechnica.com/2026/12/15/widow-shares-ballad-on-18th-anniversary-of-kingston-coal-ash-spill-tva-continues-burning-coal/
-  Date   : Dec 16, 2026  02:30 EAT
-  Summary: Eighteen years after the catastrophic Kingston coal ash spill, the Tennessee Valley Authority (TVA) continues to burn coal, highlighting the ongoing environmental risks associated with fossil fuels. This disaster, the largest industrial spill in U.S. history, serves as a stark reminder of the long-term consequences of coal ash contamination and the urgent need for cleaner energy alternatives.
+  Link   : https://cleantechnica.com/2026/12/16/key-barriers-to-the-electrification-of-european-ports-airports/
+  Date   : Dec 16, 2026  17:36 EAT
+  Summary: Europe's ports and airports are struggling to electrify, with over 80% citing insufficient grid capacity as the primary roadblock. This grid constraint directly impedes the transition to cleaner operations, hindering efforts to decarbonize vital transportation hubs and reduce their significant climate impact.
+
+
+▸ Japanese company testing solar-integrated materials for slope protection
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/16/japanese-company-testing-solar-integrated-materials-for-slope-protection/
+  Date   : Dec 16, 2026  16:47 EAT
+  Summary: Pacific Consultants in Japan is piloting concrete blocks and cement-based materials that generate solar power, aiming to integrate renewable energy into infrastructure like roads and dams. This innovation could significantly boost solar adoption by transforming otherwise passive land into energy-producing assets, contributing to decarbonization efforts.
+
+
+▸ 4,500 EVs later, bakery giant Bimbo has learned that the truck is easy part
+  Source : Electrek
+  Link   : https://electrek.co/2026/12/16/4500-evs-later-bakery-giant-bimbo-has-learned-that-the-truck-is-easy-part/
+  Date   : Dec 16, 2026  15:55 EAT
+  Summary: Bakery giant Bimbo has deployed over 4,500 electric trucks globally, powered by renewables, but discovered that operational changes, not the vehicles themselves, are the real challenge in fleet electrification. This highlights that successful decarbonization requires a holistic approach, integrating charging infrastructure and route optimization, not just vehicle acquisition.
+
+
+============================================================
+🔬  SCIENCE & RESEARCH  (2 articles)
+============================================================
+
+▸ Artificial intelligence drives divergent emission futures
+  Source : Nature Climate Change
+  Link   : https://www.nature.com/articles/s41558-026-02793-9
+  Date   : Dec 16, 2026  03:00 EAT
+  Summary: Nature Climate Change, Published online: 16 December 2026;doi:10.1038/s41558-026-02793-9Artificial intelligence could reshape emissions in many ways yet estimates of this are absent in most climate futures. Using expert elicitation and an integrated…
+
+
+▸ Climate models overestimate the spatial footprint of extratropical marine heatwaves
+  Source : Nature Climate Change
+  Link   : https://www.nature.com/articles/s41558-026-02818-3
+  Date   : Dec 16, 2026  03:00 EAT
+  Summary: Nature Climate Change, Published online: 16 December 2026;doi:10.1038/s41558-026-02818-3Marine heatwaves (MHWs) are typically considered in terms of duration and intensity, yet their spatial structure influences the impacts of these events. This work…
 
 
 ============================================================
 🌐  GENERAL CLIMATE NEWS  (5 articles)
 ============================================================
 
-▸ Eskimo curlew becomes first Canadian bird to be declared extinct in 100 years
-  Source : The Guardian – Climate
-  Link   : https://www.theguardian.com/world/2026/dec/15/eskimo-curlew-extinct-bird
-  Date   : Dec 15, 2026  20:31 EAT
-  Summary: Species once numbered in the hundreds of thousands and found in western Canada and Alaska is now globally extinctThe Eskimo curlew has been declared globally extinct by authorities in Canada, the first such confirmation of an extinction of a Canadian…
+▸ These are the best e-bike lovers’ stocking stuffers to give this season!
+  Source : Electrek
+  Link   : https://electrek.co/2026/12/16/these-are-the-best-e-bike-lovers-stocking-stuffers-to-give-this-season/
+  Date   : Dec 16, 2026  18:23 EAT
+  Summary: This article offers a curated list of practical, small gifts for e-bike enthusiasts. While focused on consumer goods, the underlying theme highlights the growing adoption and popularity of e-bikes, a trend that directly contributes to reducing transportation emissions and advancing climate goals.
 
 
-▸ US environment agency shutting down key tool to fight climate crisis and pollution
-  Source : The Guardian – Climate
-  Link   : https://www.theguardian.com/us-news/ng-interactive/2026/dec/15/epa-shutting-down-web-archive
-  Date   : Dec 15, 2026  19:00 EAT
-  Summary: Researchers, historians and activists are calling on EPA to reverse its decision to ‘retire’ huge public archive of recordsThe US Environmental Protection Agency (EPA) is planning to shut down a huge public archive of records that chronicles decades…
-
-
-▸ Guardian telethon helps push charity appeal donations beyond £250,000
-  Source : The Guardian – Climate
-  Link   : https://www.theguardian.com/society/2026/dec/15/guardian-telethon-charity-appeal-donations
-  Date   : Dec 15, 2026  18:01 EAT
-  Summary: Readers call team of journalists with donations to help poorer communities devastated by floods, drought and firesDonate to the charity appeal hereMore than £250,000 has been raised so far by generous readers for this year’sannual Guardian charity ap…
-
-
-▸ We Can Pull Off Climate Solutions
+▸ Sen. Warren Revives $2 Trillion ‘Buy Green’ and ‘Build Green’ Proposals
   Source : Inside Climate News
-  Link   : https://insideclimatenews.org/news/15122026/we-can-pull-off-climate-solutions/
-  Date   : Dec 15, 2026  16:30 EAT
-  Summary: The Earth is heating up, species are going extinct and floods and fires are more destructive now than ever before. It can be hard to keep up with all of the novel ways in which climate change is mutating and the millions of lives it impacts. It’s und…
+  Link   : https://insideclimatenews.org/news/16122026/sen-warren-clean-energy-proposals/
+  Date   : Dec 16, 2026  13:00 EAT
+  Summary: As Democrats prepare to take control of Congress in the new year, some climate advocates on Capitol Hill are reviving a push for big direct federal investment in clean energy. Sen. Elizabeth Warren (D-Mass.), who will hold the No. 3 spot in the Senat…
 
 
-▸ In this time of financial crisis, there is a simple way for Britain to save millions. We must focus on it | Minouche Shafik
+▸ Nearly 1,000 People Could Be at Risk if Lake Purdy Dam Fails. Many Didn’t Know.
+  Source : Inside Climate News
+  Link   : https://insideclimatenews.org/news/16122026/lake-purdy-dam-breach-resident-risk/
+  Date   : Dec 16, 2026  12:55 EAT
+  Summary: The Dam Next Door: Third in a partnership with WBHM and Birmingham Watch about structural stability and safety issues at the Lake Purdy Dam in Jefferson County, Alabama. Read part one and part two of the series.  Matt Scalici spent much of his teenag…
+
+
+▸ The Loophole Fueling Overfishing and Crew Abuse at Sea
+  Source : Inside Climate News
+  Link   : https://insideclimatenews.org/news/16122026/loophole-fuels-overfishing-and-crew-abuse-issues/
+  Date   : Dec 16, 2026  12:50 EAT
+  Summary: Inside a beachfront Pacific Island resort, teams of global bureaucrats haggled this month over tuna quotas and wildlife protections. A world away from the large, rusted open-ocean fishing boats they were discussing, they were surrounded instead by ca…
+
+
+▸ Why Europe’s protected areas are increasingly at risk of wildfire
   Source : The Guardian – Climate
-  Link   : https://www.theguardian.com/commentisfree/2026/dec/15/britain-financial-crisis-save-cuts-climate-employment-defence-health
-  Date   : Dec 15, 2026  13:00 EAT
-  Summary: We pay dearly for short-termism and cuts on climate, employment, defence and health. Prevention isn’t just better than cure  – it’s vastly cheaperChancellor John Healey did something bold in his budget – he created a new category ofpublic spending fo…
+  Link   : https://www.theguardian.com/world/2026/dec/16/europe-conservation-protected-areas-wildfire-risk
+  Date   : Dec 16, 2026  08:00 EAT
+  Summary: Guardian analysis of fire maps and satellite imagery reveals how protected ecosystems across the continent are under threat from larger, more intense wildfiresAreas protected for wildlife and biodiversity across Europe are more than twice as likely t…
 
 
 ============================================================
 Generated by AI Climate News Aggregator
-Articles: 40  |  Sources: 6  |  Topics: 4
+Articles: 26  |  Sources: 6  |  Topics: 4
