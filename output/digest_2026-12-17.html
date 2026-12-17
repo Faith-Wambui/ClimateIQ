@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Thursday, December 17, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">37</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">3</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 2 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:54%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 6 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 29 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/17/eu-warns-member-states-over-transposing-building-energy-rules/" target="_blank">EU warns member states over transposing building energy rules</a></div>
+  <div class="article-summary">The European Commission is pushing ten member states to adopt new building energy performance rules, including mandatory solar installations. Failure to implement these directives risks slowing Europe's transition to renewable energy and hindering its climate goals.</div>
+  <div class="article-meta">Dec 17, 2026  13:11 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/17122026/trump-aims-to-cement-lax-methane-rules-for-oil-and-gas/" target="_blank">Trump Aims to Cement Lax Methane Rules for Oil and Gas</a></div>
+  <div class="article-summary">The Trump administration is moving to permanently weaken regulations on methane emissions from oil and gas operations. This rollback is critical because methane is a potent greenhouse gas, with its warming potential far exceeding carbon dioxide over a 20-year period, directly accelerating climate change.</div>
+  <div class="article-meta">Dec 17, 2026  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/politics/2026/dec/17/price-cap-long-distance-train-fares-burnham-10-year-plan" target="_blank">Burnham to offer free travel for teenagers and bring England’s buses under public control</a></div>
+  <div class="article-summary">Greater Manchester Mayor Andy Burnham is proposing to bring all buses in England under public control and cap train fares as part of a 10-year plan to revitalize public services. This ambitious agenda, aimed at restoring public belief in a better future, could significantly impact emissions by making public transport more accessible and affordable, thereby encouraging a shift away from private car use.</div>
+  <div class="article-meta">Dec 17, 2026  12:51 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/17/aneel-tightens-brazil-distributed-solar-rules-and-battery-exports/" target="_blank">Regulator tightens Brazil distributed solar rules and battery exports</a></div>
+  <div class="article-summary">Brazil's electricity regulator is imposing a June 2027 deadline to regularize unauthorized distributed solar expansions and will restrict grid-charged battery exports, a move that could impact the country's rapid renewable energy growth and grid stability. This tightening of rules signals a shift in how Brazil manages its increasingly decentralized energy landscape, with direct implications for future investment in solar and battery storage.</div>
+  <div class="article-meta">Dec 17, 2026  11:45 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/17/german-energy-transition-monitor-downgrades-renewable-power-grid-outlook/" target="_blank">German energy transition monitor downgrades renewable power, grid outlook</a></div>
+  <div class="article-summary">Germany's energy transition is facing significant headwinds, with a key monitoring commission downgrading the outlook for renewable power and grid development due to critical shortages in grid connections and stalled hydrogen projects. This jeopardizes the nation's ability to meet its climate targets and secure reliable, dispatchable power for the future.</div>
+  <div class="article-meta">Dec 17, 2026  10:30 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/17/candela-raises-another-e25-million-to-scale-its-flying-electric-ferries-around-the-world/" target="_blank">Candela raises another €25 million to scale its flying electric ferries around the world</a></div>
+  <div class="article-summary">Candela, the Swedish electric boat maker, just secured €25 million to scale its P-12 electric hydrofoil ferry, moving from demonstration to commercial deployment. This expansion is crucial for decarbonizing maritime transport, offering a zero-emission alternative to fossil fuel-powered ferries and reducing the climate impact of waterborne travel.</div>
+  <div class="article-meta">Dec 17, 2026  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/17/onyx-completes-16-64-kw-solar-glass-installation-at-historic-building-in-spain/" target="_blank">Onyx completes 16.64 kW solar glass installation at historic building in Spain</a></div>
+  <div class="article-summary">Onyx has integrated 16.64 kW of semitransparent solar glass into skylights of an 18th-century building in Toledo, Spain. This innovative installation demonstrates that renewable energy can be seamlessly incorporated into historic architecture, proving that preserving heritage and advancing climate solutions are not mutually exclusive.</div>
+  <div class="article-meta">Dec 17, 2026  12:15 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/17/solar-takes-off-at-glasgow-airport/" target="_blank">Solar takes off at Glasgow Airport</a></div>
+  <div class="article-summary">Glasgow Airport has just powered up a 10 MW solar farm, capable of meeting a quarter of its electricity needs without any upfront cost. This significant step demonstrates how major infrastructure can transition to renewables, directly reducing its carbon footprint and contributing to Scotland's net-zero goals.</div>
+  <div class="article-meta">Dec 17, 2026  11:53 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/17/ecoforest-unveils-25-kw-propane-geothermal-heat-pump-for-indoor-installation/" target="_blank">Ecoforest unveils 25 kW propane geothermal heat pump for indoor installation</a></div>
+  <div class="article-summary">Spanish heating technology manufacturer Ecoforest has introduced a new water-to-water heat pump using R290 refrigerant, with heating capacities ranging from 3.9 kW to 25 kW. The inverter-driven system reportedly delivers cooling capacities of up to 2…</div>
+  <div class="article-meta">Dec 17, 2026  11:43 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/17/japanese-utility-enters-battery-retrofit-market-for-curtailed-solar/" target="_blank">Japanese utility enters battery retrofit market for curtailed solar</a></div>
+  <div class="article-summary">Kyushu Electric Power is now offering solar plant owners a pathway to integrate battery storage and transition to a feed-in premium scheme, directly addressing rising solar curtailment issues in Japan. This move by a major utility signals a significant shift, as it validates and scales a market previously driven by independent developers, crucial for managing grid stability and maximizing renewable energy output.</div>
+  <div class="article-meta">Dec 17, 2026  11:00 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">4</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/17/great-barrier-reef-faces-severe-coral-bleaching-amid-fifth-global-heat-stress-event" target="_blank">Great Barrier Reef faces severe coral bleaching amid fifth global heat stress event</a></div>
+  <div class="article-summary">Corals around the world also at risk, new report says, with bleaching of 30% of corals across Australia’s world heritage site forecastGet ourbreaking news email,free appordaily news podcastThe entire length of Australia’s Great Barrier Reef is at ris…</div>
+  <div class="article-meta">Dec 17, 2026  09:45 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company" target="_blank">Peruvians living with flood risk begin latest climate litigation against German energy company</a></div>
+  <div class="article-summary">Four claimants who could lose their homes from a melting glacier hope to build on landmark litigation precedentFour Peruvians at risk of losing their homes because of a glacier melting are bringing the latest in a series of climate damages claims aga…</div>
+  <div class="article-meta">Dec 17, 2026  08:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/uk-news/2026/dec/17/2026-uk-hottest-year-record-met-office-predicts" target="_blank">2026 likely to have been UK’s hottest year on record, Met Office says</a></div>
+  <div class="article-summary">Average mean temperature expected to be about 10.25C, beating record set last yearThis year will be the UK’s warmest since records began in 1884, the Met Office predicted on Thursday, as scientists warned of “an extraordinary time in UK climate histo…</div>
+  <div class="article-meta">Dec 17, 2026  03:01 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/16122026/florida-el-nino-record-rainfall/" target="_blank">Unprecedented Rainfall in Florida Leads to Persistent Flooding</a></div>
+  <div class="article-summary">Floodwaters in Florida are unlikely to recede anytime soon, after unprecedented rainfall in November and December. “There has never been anything like this before in recorded history,” said Alan Harris, emergency manager in Seminole County, situated…</div>
+  <div class="article-meta">Dec 17, 2026  02:54 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Thursday, December 17, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
