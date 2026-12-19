@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Saturday, December 19, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">38</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">7</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 2 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:54%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 6 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 30 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">3</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/19122026/alabama-attorney-general-utility-advocate-funding/" target="_blank">Alabama’s Attorney General Is the State’s Utility Ratepayer Advocate—but the State Hasn’t Delivered Required Funding for 13 Years.</a></div>
+  <div class="article-summary">Alabama's Attorney General, tasked with advocating for ratepayers against utility price hikes, has been starved of essential funding for 13 years, hindering their ability to scrutinize major energy companies like Alabama Power. This chronic underfunding cripples the state's capacity to challenge potentially inflated utility rates and push for cleaner energy solutions, ultimately impacting consumers and the transition away from fossil fuels.</div>
+  <div class="article-meta">Dec 19, 2026  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">African Climate Wire</div>
+  <div class="article-title"><a href="https://africanclimatewire.org/2026/12/in-conversation-with-the-fossil-fuel-treaty-initiative/" target="_blank">In Conversation with the Fossil Fuel Treaty Initiative</a></div>
+  <div class="article-summary">As one of the key drivers of climate change, phasing out the exploration and usage of fossil fuels should be a cornerstone of global climate policy. But COP negotiations have struggled to secure progress. The Fossil Fuel Treaty Initiative seeks to cr…</div>
+  <div class="article-meta">Dec 18, 2026  15:20 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Carbon Brief</div>
+  <div class="article-title"><a href="https://www.carbonbrief.org/what-the-democratic-republic-of-the-congos-2035-climate-pledge-means-for-forests" target="_blank">What the Democratic Republic of the Congo’s 2035 climate pledge means for forests</a></div>
+  <div class="article-summary">By:
+
+The Democratic Republic of the Congo (DRC) has pledged to cut its greenhouse gas emissions by 21% by 2035.
+
+The country submitted a new UN climate pledge – called a “nationally determined contribution”, or NDC – during COP31 in November.
+
+Most c…</div>
+  <div class="article-meta">Dec 18, 2026  15:10 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/19/u-s-energy-storage-deploys-record-6-7-gw-in-q3-outlook-tops-231-gw-by-2031/" target="_blank">U.S. energy storage deploys record 6.7 GW in Q3, outlook tops 231 GW by 2031</a></div>
+  <div class="article-summary">The U.S. just deployed a record 6.7 GW of energy storage in Q3 2026, a surge fueled by data centers and utility projects. This boom signals a massive expansion, with projections now exceeding 231 GW by 2031, crucial for stabilizing a grid increasingly reliant on renewables and mitigating climate change.</div>
+  <div class="article-meta">Dec 19, 2026  12:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/19/new-metric-assesses-pole-mounted-solar-performance-based-on-footprint/" target="_blank">New metric assesses pole-mounted solar performance based on footprint</a></div>
+  <div class="article-summary">A new metric, focusing on energy yield per horizontal footprint, reveals vertical PV tubes outperform other pole-mounted solar configurations, even those with higher rated capacity. This shift in evaluation is crucial for optimizing land use in solar installations, a growing concern as renewable energy deployment accelerates.</div>
+  <div class="article-meta">Dec 19, 2026  12:28 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/19/6-mw-rooftop-pv-goes-live-in-ireland-thanks-to-funded-ppa-model/" target="_blank">6 MW rooftop PV goes live in Ireland thanks to funded PPA model</a></div>
+  <div class="article-summary">Ireland's first 6 MW funded rooftop solar project for manufacturer Mannok is now live, demonstrating a new PPA model that allows large energy users to access solar power without upfront capital investment. This innovative approach, backed by a €200 million fund from Activ8 Solar Energies and SSE Airtricity, is crucial for accelerating renewable energy adoption and meeting climate goals amidst market uncertainty.</div>
+  <div class="article-meta">Dec 19, 2026  11:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/19/active-surfaces-raises-8-million-to-bring-ultralight-solar-to-weight-restricted-roofs/" target="_blank">Active Surfaces raises $8 million to bring ultralight solar to weight-restricted roofs</a></div>
+  <div class="article-summary">MIT spinout Active Surfaces secured $8 million to commercialize its ultralight solar modules, weighing just 0.3 pounds per square foot. This innovation unlocks solar power for an estimated 30% of buildings with weight-restricted roofs, significantly expanding the potential for renewable energy deployment.</div>
+  <div class="article-meta">Dec 19, 2026  10:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/19/celloraa-energy-commits-inr-3000-crore-to-solar-manufacturing-in-gujarat/" target="_blank">Celloraa Energy plans $325 million solar manufacturing investment in India</a></div>
+  <div class="article-summary">Celloraa Energy is injecting over $325 million into a new solar manufacturing hub in Gujarat, India, set to produce 1.2 GW of TOPCon solar cells by the end of 2027. This significant investment bolsters India's domestic clean energy production capacity, crucial for accelerating the global transition away from fossil fuels.</div>
+  <div class="article-meta">Dec 19, 2026  09:30 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/18/landslide-kills-20-in-peru-as-el-nino-continues-to-devastate-latin-america" target="_blank">Landslide kills 21 in Peru as El Niño causes havoc in Latin America</a></div>
+  <div class="article-summary">A devastating landslide in Peru has claimed 21 lives, while Ecuador reports 11 flood fatalities, as a historic El Niño intensifies its grip on Latin America. This powerful climate event, fueled by record warming in the eastern Pacific, is unleashing extreme weather across the region, highlighting the escalating climate risks faced by vulnerable populations.</div>
+  <div class="article-meta">Dec 19, 2026  09:49 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/19/im-determined-to-build-the-balanced-inclusive-team-i-never-had-the-chance-to-work-in-myself/" target="_blank">‘I’m determined to build the balanced, inclusive team I never had the chance to work in myself’</a></div>
+  <div class="article-summary">Courtney Clark of Bauer Energy is championing a more inclusive future for the UK's renewable energy sector, pushing for greater gender diversity and equal opportunities. Her advocacy is crucial for building the skilled workforce needed to accelerate the transition to clean energy.</div>
+  <div class="article-meta">Dec 19, 2026  12:10 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/18/e-bike-e-scooter-injuries-in-children-rising-sharply-across-the-us-new-research/" target="_blank">E‑bike & E‑scooter Injuries in Children Rising Sharply Across the US — New Research</a></div>
+  <div class="article-summary">Injuries from electric bicycles and scooters among children are rising at an alarming rate. That’s the main finding from our newly published research in the Journal of American Medical Association. Using electronic health records from six major U.S.…</div>
+  <div class="article-meta">Dec 19, 2026  07:12 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/18122026/arizona-utility-major-rate-increase/" target="_blank">Divided Arizona Utility Regulators Pass Major Rate Increase Requested by Arizona Public Service</a></div>
+  <div class="article-summary">PHOENIX—The Arizona Corporation Commission voted Thursday to allow Arizona Public Service to raise the rates it charges its roughly 1.4 million customers and granted the utility the ability to annually raise rates without as much input from the publi…</div>
+  <div class="article-meta">Dec 19, 2026  01:11 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/18122026/noaa-approves-commercial-deep-sea-mining-plan/" target="_blank">Commercial Deep-Sea Mining Moves One Step Closer to Reality</a></div>
+  <div class="article-summary">The Trump administration has cleared a first-of-its-kind hurdle to scour the Pacific Ocean seabed for increasingly coveted, metal-rich rocks. The National Oceanic and Atmospheric Administration certified a deep-sea mining exploration and recovery pla…</div>
+  <div class="article-meta">Dec 18, 2026  23:11 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/18/tree-ring-data-study-forests-global-heating" target="_blank">How are forests responding to global heating? Tree ring data has encouraging results</a></div>
+  <div class="article-summary">Leaf photosynthesis rose by a quarter between 1901 and 2014, according to a global study of tree speciesForests have responded to a century of mounting carbon pollution by increasing their rate of photosynthesis, research shows, in an “encouraging” f…</div>
+  <div class="article-meta">Dec 18, 2026  22:00 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Saturday, December 19, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
