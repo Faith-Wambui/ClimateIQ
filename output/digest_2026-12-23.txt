@@ -1,0 +1,152 @@
+============================================================
+DAILY CLIMATE NEWS DIGEST — Wednesday, December 23, 2026
+============================================================
+
+🌍 Today's Climate News Digest
+
+Here is your curated selection of today's most important climate stories.
+
+============================================================
+🏛️  POLICY & REGULATION  (3 articles)
+============================================================
+
+▸ The Year in Climate: The Planet Kept Warming. The UN Stalled. Voters Revolted.
+  Source : Inside Climate News
+  Link   : https://insideclimatenews.org/news/23122026/2026-year-in-climate/
+  Date   : Dec 23, 2026  13:00 EAT
+  Summary: The planet's average temperature crossed a critical threshold in 2026, signaling an acceleration of climate impacts, while UN climate negotiations stalled and voters increasingly revolted against inaction. This escalating crisis demands immediate, decisive action from leaders to reverse course and avoid irreversible damage.
+
+
+▸ Making New York City’s Clean Energy Transition Affordable for All
+  Source : Inside Climate News
+  Link   : https://insideclimatenews.org/news/23122026/making-new-york-citys-clean-energy-transition-affordable-for-all/
+  Date   : Dec 23, 2026  12:45 EAT
+  Summary: New York City is launching a new public utility advocate, Annel Hernandez, to tackle its high electricity prices and ensure all residents can afford essential heating and cooling, especially as climate change drives demand. This move is critical for making the city's clean energy transition equitable and preventing vulnerable households from bearing the brunt of rising energy costs.
+
+
+▸ Australia revives AUD 24.7 million solar recycling pilot
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/23/australia-revives-aud-24-7-million-solar-recycling-pilot/
+  Date   : Dec 23, 2026  12:00 EAT
+  Summary: Australia's federal government will relaunch its national solar panel recycling pilot in 2027, offering AUD 24.7 million ($16.05 million) in competitive grants to support collection and recycling of nearly 250,000 end-of-life PV modules.The postAustr…
+
+
+============================================================
+⚡  CLEAN TECHNOLOGY  (5 articles)
+============================================================
+
+▸ SEG Solar plans automated HJT module factory in Texas
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/23/seg-solar-plans-automated-hjt-module-factory-in-texas/
+  Date   : Dec 23, 2026  15:00 EAT
+  Summary: SEG Solar is investing $350 million to build a fully automated heterojunction (HJT) module factory in Tomball, Texas, set to be operational by late 2027, significantly boosting its US capacity to 14.6 GW. This move, coupled with plans for a domestic HJT cell plant, addresses critical supply chain gaps and accelerates the US transition to cleaner energy by ensuring a reliable domestic source of advanced solar technology.
+
+
+▸ Capturing silver from end-of-life solar cells with tin–bismuth alloys
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/23/capturing-silver-from-end-of-life-solar-cells-with-tin-bismuth-alloys/
+  Date   : Dec 23, 2026  12:45 EAT
+  Summary: Researchers developed an acid-leaching-free method to extract silver from discarded crystalline silicon solar cells using molten tin–bismuth alloys. Under optimized conditions, the process removed 95.49% of the silver from the solar cell powder.The p…
+
+
+▸ Bosch launches developer portal for heat pump integration
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/23/bosch-launches-developer-portal-for-heat-pump-integration/
+  Date   : Dec 23, 2026  11:59 EAT
+  Summary: Bosch's new developer portal unlocks seamless integration of their heat pumps with PV systems and home energy management, enabling direct optimization of solar power usage. This move is critical for accelerating the adoption of electric heating, a key lever in decarbonizing residential buildings and reducing reliance on fossil fuels.
+
+
+▸ Italy awards 5 GW of solar and wind capacity in FerX auction
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/23/italy-awards-5-gw-of-solar-and-wind-capacity-in-ferx-auction/
+  Date   : Dec 23, 2026  11:48 EAT
+  Summary: Italy has awarded 3.65 GW of solar capacity and 1.42 GW of wind power in the first competitive procedures under its final FerX scheme, with weighted average award prices of €61.39 ($65.54)/MWh for standard solar PV and €71.418/MWh for projects qualif…
+
+
+▸ XPENG & BMW Factories Show Different Advanced Manufacturing Approaches
+  Source : CleanTechnica
+  Link   : https://cleantechnica.com/2026/12/23/xpeng-bmw-factories-show-different-advanced-manufacturing-approaches/
+  Date   : Dec 23, 2026  11:15 EAT
+  Summary: XPENG's Guangzhou plant and BMW's advanced facilities are showcasing distinct approaches to electric vehicle manufacturing. These innovations in production efficiency and material use are crucial for scaling up the supply of low-emission vehicles needed to meet global climate targets.
+
+
+============================================================
+🌪️  DISASTERS & EXTREME WEATHER  (5 articles)
+============================================================
+
+▸ Hail damages up to 70% of panels at 305 MW Argentine solar park
+  Source : PV Magazine
+  Link   : https://www.pv-magazine.com/2026/12/23/hail-damages-up-to-70-of-panels-at-305-mw-argentine-solar-park/
+  Date   : Dec 23, 2026  13:30 EAT
+  Summary: A severe hailstorm in Mendoza, Argentina, has crippled the 305 MW El Quemado solar park, reducing its daily generation by 72% and damaging up to 70% of its panels. This significant disruption highlights the growing vulnerability of renewable energy infrastructure to extreme weather events, underscoring the need for more resilient solar farm designs and potentially climate-adjusted insurance models.
+
+
+▸ Afghanistan: ES/NFI Cluster Winterization Capacity (as of 15 December 2026)
+  Source : ReliefWeb (Climate)
+  Link   : https://reliefweb.int/report/afghanistan/afghanistan-esnfi-cluster-winterization-capacity-15-december-2026
+  Date   : Dec 23, 2026  13:06 EAT
+  Summary: Afghanistan's winterization efforts, as of December 2026, are set to cover 22,800 households nationwide, with a focus on 16,800 in priority districts, yet this falls short of the 28,400 target. This shortfall in reaching vulnerable populations with essential heating and fuel assistance directly impacts their ability to withstand increasingly harsh winter conditions exacerbated by climate change.
+
+
+▸ Afghanistan: Winterization Response Dashboard (As of 15 December 2026)
+  Source : ReliefWeb (Climate)
+  Link   : https://reliefweb.int/report/afghanistan/afghanistan-winterization-response-dashboard-15-december-2026
+  Date   : Dec 23, 2026  13:04 EAT
+  Summary: Afghanistan faces a critical winterization challenge, with 61,100 households identified as needing urgent assistance amidst harsh conditions. While 2,451 households have received heater and fuel support, the ongoing response highlights the immense scale of vulnerability and the need for accelerated climate adaptation efforts to protect displaced populations and host communities.
+
+
+▸ Lebanon: Inter-Agency Response Update #4 (As of 15 December 2026)
+  Source : ReliefWeb (Climate)
+  Link   : https://reliefweb.int/report/lebanon/lebanon-inter-agency-response-update-4-15-december-2026
+  Date   : Dec 23, 2026  11:06 EAT
+  Summary: Country: LebanonSource: UN Office for the Coordination of Humanitarian AffairsPlease refer to the attached file.HIGHLIGHTSCritical gaps in heating support for collective shelters.A recent Site Management Coordination winterization assessment found th…
+
+
+▸ After the heatwave came the storms: Sydney battered by damaging winds and heavy rain
+  Source : The Guardian – Climate
+  Link   : https://www.theguardian.com/australia-news/2026/dec/23/australia-heatwave-cool-change-christmas-day-weather
+  Date   : Dec 23, 2026  09:42 EAT
+  Summary: Rainfall helps calm bushfires in Victoria, South Australia and Tasmania as temperatures drop by up to 20CGet ourbreaking news email,free appordaily news podcastSydney has been lashed with severe thunderstorms and damaging winds less than a day after…
+
+
+============================================================
+🌐  GENERAL CLIMATE NEWS  (4 articles)
+============================================================
+
+▸ Plastic Recycling’s False Promise Swamps Developing Countries With Waste
+  Source : Inside Climate News
+  Link   : https://insideclimatenews.org/news/23122026/guatemala-plastic-recycling-false-promise/
+  Date   : Dec 23, 2026  12:55 EAT
+  Summary: Guatemala's municipal dump, overseen by Néstor Rodriguez, is being overwhelmed by plastic waste, a consequence of developed nations exporting their recycling to low-resource countries. This influx fuels the open burning of plastics, releasing toxic pollutants and exacerbating climate change impacts in vulnerable communities.
+
+
+▸ ‘Feisty little things’: chiffchaffs adapt to warmer winters – by moving to Scotland
+  Source : The Guardian – Climate
+  Link   : https://www.theguardian.com/environment/2026/dec/23/chiffchaffs-scotland-warmer-winters-climate-crisis
+  Date   : Dec 23, 2026  11:00 EAT
+  Summary: Songbird’s numbers have risen 1,400% in past 30 years, in what RSPB says is nonetheless a concerning trendChiffchaff populations have increased by more than 1,400% in Scotland over the past 30 years, in a boom that experts say is changing the sound o…
+
+
+▸ 2026 in review – did it suck massively? Yes. Were there good bits? Yes! | First Dog on the Moon
+  Source : The Guardian – Climate
+  Link   : https://www.theguardian.com/commentisfree/picture/2026/dec/23/2026-in-review-did-it-suck-massively-yes-were-there-good-bits-yes
+  Date   : Dec 23, 2026  08:44 EAT
+  Summary: 2026 in review – did it suck massively? Yes. Were there good bits? Yes!
+
+The year is done! Thank goodness! So what were the most guano-adjacent bits?
+
+Sign up here to get an email whenever First Dog cartoons are published
+
+Get all your needs met at t…
+
+
+▸ Residents Prevail in Zoning Lawsuit Over $400 Million Liquefied Natural Gas Plant
+  Source : Inside Climate News
+  Link   : https://insideclimatenews.org/news/22122026/north-carolina-lng-plant-zoning-lawsuit/
+  Date   : Dec 22, 2026  19:35 EAT
+  Summary: ROUGEMONT, N.C.— From Helena Moriah Road in southeastern Person County, a mammoth dome gleams on the horizon, as if the rising sun were made of steel. The $400 million Moriah Energy Center, a liquefied natural gas plant owned by energy giant Enbridge…
+
+
+============================================================
+Generated by AI Climate News Aggregator
+Articles: 47  |  Sources: 6  |  Topics: 4

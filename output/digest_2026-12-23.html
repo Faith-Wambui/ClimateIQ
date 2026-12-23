@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Wednesday, December 23, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">47</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 7 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:48%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 4 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 36 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">3</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/23122026/2026-year-in-climate/" target="_blank">The Year in Climate: The Planet Kept Warming. The UN Stalled. Voters Revolted.</a></div>
+  <div class="article-summary">The planet's average temperature crossed a critical threshold in 2026, signaling an acceleration of climate impacts, while UN climate negotiations stalled and voters increasingly revolted against inaction. This escalating crisis demands immediate, decisive action from leaders to reverse course and avoid irreversible damage.</div>
+  <div class="article-meta">Dec 23, 2026  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/23122026/making-new-york-citys-clean-energy-transition-affordable-for-all/" target="_blank">Making New York City’s Clean Energy Transition Affordable for All</a></div>
+  <div class="article-summary">New York City is launching a new public utility advocate, Annel Hernandez, to tackle its high electricity prices and ensure all residents can afford essential heating and cooling, especially as climate change drives demand. This move is critical for making the city's clean energy transition equitable and preventing vulnerable households from bearing the brunt of rising energy costs.</div>
+  <div class="article-meta">Dec 23, 2026  12:45 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/23/australia-revives-aud-24-7-million-solar-recycling-pilot/" target="_blank">Australia revives AUD 24.7 million solar recycling pilot</a></div>
+  <div class="article-summary">Australia's federal government will relaunch its national solar panel recycling pilot in 2027, offering AUD 24.7 million ($16.05 million) in competitive grants to support collection and recycling of nearly 250,000 end-of-life PV modules.The postAustr…</div>
+  <div class="article-meta">Dec 23, 2026  12:00 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/23/seg-solar-plans-automated-hjt-module-factory-in-texas/" target="_blank">SEG Solar plans automated HJT module factory in Texas</a></div>
+  <div class="article-summary">SEG Solar is investing $350 million to build a fully automated heterojunction (HJT) module factory in Tomball, Texas, set to be operational by late 2027, significantly boosting its US capacity to 14.6 GW. This move, coupled with plans for a domestic HJT cell plant, addresses critical supply chain gaps and accelerates the US transition to cleaner energy by ensuring a reliable domestic source of advanced solar technology.</div>
+  <div class="article-meta">Dec 23, 2026  15:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/23/capturing-silver-from-end-of-life-solar-cells-with-tin-bismuth-alloys/" target="_blank">Capturing silver from end-of-life solar cells with tin–bismuth alloys</a></div>
+  <div class="article-summary">Researchers developed an acid-leaching-free method to extract silver from discarded crystalline silicon solar cells using molten tin–bismuth alloys. Under optimized conditions, the process removed 95.49% of the silver from the solar cell powder.The p…</div>
+  <div class="article-meta">Dec 23, 2026  12:45 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/23/bosch-launches-developer-portal-for-heat-pump-integration/" target="_blank">Bosch launches developer portal for heat pump integration</a></div>
+  <div class="article-summary">Bosch's new developer portal unlocks seamless integration of their heat pumps with PV systems and home energy management, enabling direct optimization of solar power usage. This move is critical for accelerating the adoption of electric heating, a key lever in decarbonizing residential buildings and reducing reliance on fossil fuels.</div>
+  <div class="article-meta">Dec 23, 2026  11:59 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/23/italy-awards-5-gw-of-solar-and-wind-capacity-in-ferx-auction/" target="_blank">Italy awards 5 GW of solar and wind capacity in FerX auction</a></div>
+  <div class="article-summary">Italy has awarded 3.65 GW of solar capacity and 1.42 GW of wind power in the first competitive procedures under its final FerX scheme, with weighted average award prices of €61.39 ($65.54)/MWh for standard solar PV and €71.418/MWh for projects qualif…</div>
+  <div class="article-meta">Dec 23, 2026  11:48 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/23/xpeng-bmw-factories-show-different-advanced-manufacturing-approaches/" target="_blank">XPENG & BMW Factories Show Different Advanced Manufacturing Approaches</a></div>
+  <div class="article-summary">XPENG's Guangzhou plant and BMW's advanced facilities are showcasing distinct approaches to electric vehicle manufacturing. These innovations in production efficiency and material use are crucial for scaling up the supply of low-emission vehicles needed to meet global climate targets.</div>
+  <div class="article-meta">Dec 23, 2026  11:15 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/23/hail-damages-up-to-70-of-panels-at-305-mw-argentine-solar-park/" target="_blank">Hail damages up to 70% of panels at 305 MW Argentine solar park</a></div>
+  <div class="article-summary">A severe hailstorm in Mendoza, Argentina, has crippled the 305 MW El Quemado solar park, reducing its daily generation by 72% and damaging up to 70% of its panels. This significant disruption highlights the growing vulnerability of renewable energy infrastructure to extreme weather events, underscoring the need for more resilient solar farm designs and potentially climate-adjusted insurance models.</div>
+  <div class="article-meta">Dec 23, 2026  13:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/afghanistan/afghanistan-esnfi-cluster-winterization-capacity-15-december-2026" target="_blank">Afghanistan: ES/NFI Cluster Winterization Capacity (as of 15 December 2026)</a></div>
+  <div class="article-summary">Afghanistan's winterization efforts, as of December 2026, are set to cover 22,800 households nationwide, with a focus on 16,800 in priority districts, yet this falls short of the 28,400 target. This shortfall in reaching vulnerable populations with essential heating and fuel assistance directly impacts their ability to withstand increasingly harsh winter conditions exacerbated by climate change.</div>
+  <div class="article-meta">Dec 23, 2026  13:06 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/afghanistan/afghanistan-winterization-response-dashboard-15-december-2026" target="_blank">Afghanistan: Winterization Response Dashboard (As of 15 December 2026)</a></div>
+  <div class="article-summary">Afghanistan faces a critical winterization challenge, with 61,100 households identified as needing urgent assistance amidst harsh conditions. While 2,451 households have received heater and fuel support, the ongoing response highlights the immense scale of vulnerability and the need for accelerated climate adaptation efforts to protect displaced populations and host communities.</div>
+  <div class="article-meta">Dec 23, 2026  13:04 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/lebanon/lebanon-inter-agency-response-update-4-15-december-2026" target="_blank">Lebanon: Inter-Agency Response Update #4 (As of 15 December 2026)</a></div>
+  <div class="article-summary">Country: LebanonSource: UN Office for the Coordination of Humanitarian AffairsPlease refer to the attached file.HIGHLIGHTSCritical gaps in heating support for collective shelters.A recent Site Management Coordination winterization assessment found th…</div>
+  <div class="article-meta">Dec 23, 2026  11:06 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/australia-news/2026/dec/23/australia-heatwave-cool-change-christmas-day-weather" target="_blank">After the heatwave came the storms: Sydney battered by damaging winds and heavy rain</a></div>
+  <div class="article-summary">Rainfall helps calm bushfires in Victoria, South Australia and Tasmania as temperatures drop by up to 20CGet ourbreaking news email,free appordaily news podcastSydney has been lashed with severe thunderstorms and damaging winds less than a day after…</div>
+  <div class="article-meta">Dec 23, 2026  09:42 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">4</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/23122026/guatemala-plastic-recycling-false-promise/" target="_blank">Plastic Recycling’s False Promise Swamps Developing Countries With Waste</a></div>
+  <div class="article-summary">Guatemala's municipal dump, overseen by Néstor Rodriguez, is being overwhelmed by plastic waste, a consequence of developed nations exporting their recycling to low-resource countries. This influx fuels the open burning of plastics, releasing toxic pollutants and exacerbating climate change impacts in vulnerable communities.</div>
+  <div class="article-meta">Dec 23, 2026  12:55 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/23/chiffchaffs-scotland-warmer-winters-climate-crisis" target="_blank">‘Feisty little things’: chiffchaffs adapt to warmer winters – by moving to Scotland</a></div>
+  <div class="article-summary">Songbird’s numbers have risen 1,400% in past 30 years, in what RSPB says is nonetheless a concerning trendChiffchaff populations have increased by more than 1,400% in Scotland over the past 30 years, in a boom that experts say is changing the sound o…</div>
+  <div class="article-meta">Dec 23, 2026  11:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/commentisfree/picture/2026/dec/23/2026-in-review-did-it-suck-massively-yes-were-there-good-bits-yes" target="_blank">2026 in review – did it suck massively? Yes. Were there good bits? Yes! | First Dog on the Moon</a></div>
+  <div class="article-summary">2026 in review – did it suck massively? Yes. Were there good bits? Yes!
+
+The year is done! Thank goodness! So what were the most guano-adjacent bits?
+
+Sign up here to get an email whenever First Dog cartoons are published
+
+Get all your needs met at t…</div>
+  <div class="article-meta">Dec 23, 2026  08:44 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/22122026/north-carolina-lng-plant-zoning-lawsuit/" target="_blank">Residents Prevail in Zoning Lawsuit Over $400 Million Liquefied Natural Gas Plant</a></div>
+  <div class="article-summary">ROUGEMONT, N.C.— From Helena Moriah Road in southeastern Person County, a mammoth dome gleams on the horizon, as if the rising sun were made of steel. The $400 million Moriah Energy Center, a liquefied natural gas plant owned by energy giant Enbridge…</div>
+  <div class="article-meta">Dec 22, 2026  19:35 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Wednesday, December 23, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
