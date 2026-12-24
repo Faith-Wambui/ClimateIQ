@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Thursday, December 24, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">43</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 3 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:50%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 3 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 37 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/24122026/north-carolina-smithfield-agreement-settlement/" target="_blank">In North Carolina, Millions in Future Environmental Grants Could Be Redirected to Public Schools</a></div>
+  <div class="article-summary">North Carolina has resolved a long-standing legal battle, unlocking over $11 million in environmental grants initially earmarked for projects stemming from a 2000 agreement with Smithfield Foods. This settlement, however, could see these funds redirected to public schools, potentially impacting crucial climate resilience and conservation initiatives.</div>
+  <div class="article-meta">Dec 24, 2026  12:55 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/24/avalon-revives-130-mw-green-hydrogen-project-in-spain/" target="_blank">Avalon revives 130 MW green hydrogen project in Spain</a></div>
+  <div class="article-summary">Avalon is reviving its 130 MW green hydrogen project in Cádiz, Spain, now bolstered by 167.7 MW of solar power and a significant 916.76 MWh battery storage system. This move signals renewed investment in large-scale green hydrogen production, a critical component for decarbonizing heavy industry and transportation sectors.</div>
+  <div class="article-meta">Dec 24, 2026  13:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/24/swatten-unveils-120-kwh-ci-battery-storage-system/" target="_blank">Swatten unveils 120 kWh C&I battery storage system</a></div>
+  <div class="article-summary">Chinese manufacturer Swatten has launched a new 120 kWh commercial and industrial battery storage system, offering flexible integration with external inverters and robust performance in challenging environments. This advancement in energy storage is crucial for businesses to integrate renewable energy sources more effectively, reducing their carbon footprint and reliance on fossil fuels.</div>
+  <div class="article-meta">Dec 24, 2026  12:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/24/we-came-up-with-the-recipe-for-the-perfect-solar-panel-in-ireland/" target="_blank">‘We came up with the recipe for the perfect solar panel in Ireland’</a></div>
+  <div class="article-summary">Irish solar installer Activ8 Solar Energies has developed its own bifacial n-type TOPCon solar panel series, with power outputs of 450 W to 470 W and efficiencies of up to 23.5%. The company has secured production slots in China for the next two year…</div>
+  <div class="article-meta">Dec 24, 2026  11:34 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/24/uk-government-approves-381-mw-solar-plant-with-storage-in-lincolnshire/" target="_blank">UK government approves 381 MW solar plant with storage in Lincolnshire</a></div>
+  <div class="article-summary">Recurrent Energy and Windel Energy secure development consent order for large co-located site. Approval brings total pipeline solar capacity of Nationally Significant Infrastructure Projects in Lincolnshire to more than 3.6 GW.The postUK government a…</div>
+  <div class="article-meta">Dec 24, 2026  11:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/24/3d-printed-lithium-ion-battery-anodes-made-from-waste-solar-cells-household-plastics/" target="_blank">3D-printed lithium-ion battery anodes made from waste solar cells, household plastics</a></div>
+  <div class="article-summary">Canadian researchers have developed a circular manufacturing process combining recycled silicon with waste-derived carbon nanotubes. The resulting electrodes achieved a specific capacity of up to 1,044 mAh/g and retained 73% of their capacity after 1…</div>
+  <div class="article-meta">Dec 24, 2026  11:28 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/central-african-republic/central-african-republic-cash-and-voucher-assistance-cva-1-january-30-september-2026" target="_blank">Central African Republic: Cash and Voucher Assistance (CVA) - 1 January - 30 September 2026</a></div>
+  <div class="article-summary">In the Central African Republic, over half a million people received $12.4 million in cash and voucher assistance by September 2026, a significant scale-up from the previous year. This expansion, primarily focused on food security, highlights the growing reliance on direct financial aid to address humanitarian needs amidst climate-related challenges.</div>
+  <div class="article-meta">Dec 24, 2026  13:51 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/central-african-republic/republique-centrafricaine-assistance-en-especes-et-bons-dachat-cva-1er-janvier-30-septembre-2026" target="_blank">CAR: République Centrafricaine: Assistance en espèces et bons d’achat (CVA): 1er janvier - 30 septembre 2026</a></div>
+  <div class="article-summary">In the Central African Republic, $12.4 million in cash and voucher assistance reached 542,000 people across 47 sub-prefectures from January to September 2026, a significant expansion of humanitarian aid. This increased support, primarily focused on food security, is crucial for climate resilience as it empowers vulnerable populations to adapt to environmental shocks and stresses impacting their livelihoods.</div>
+  <div class="article-meta">Dec 24, 2026  13:48 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/central-african-republic/republique-centrafricaine-tableau-de-bord-humanitaire-reponse-intersectorielle-janvier-septembre-2026" target="_blank">CAR: République Centrafricaine : Tableau de bord humanitaire - Réponse Intersectorielle (janvier - septembre 2026)</a></div>
+  <div class="article-summary">Humanitarian aid in the Central African Republic reached 528,000 people between January and September 2026, a 27% drop from the previous year, despite a 22.6% increase in funding for the Humanitarian Response Plan. This shortfall in reaching vulnerable populations, particularly in food security and child protection, highlights the ongoing climate-related challenges that exacerbate humanitarian needs and hinder effective response.</div>
+  <div class="article-meta">Dec 24, 2026  13:26 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/24122026/hawaii-hurricanes-coral-reef-insurance-payouts/" target="_blank">Hurricanes in Hawai‘i Trigger First Payouts From Novel Coral Reef Insurance</a></div>
+  <div class="article-summary">Hurricane Lala's devastating impact on Hawai'i's coral reefs has triggered the first payouts from a groundbreaking insurance policy designed to protect these vital ecosystems. This novel financial tool, activated by the storm's severe flooding and wind damage, highlights the increasing vulnerability of coral reefs to extreme weather events amplified by climate change.</div>
+  <div class="article-meta">Dec 24, 2026  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/central-african-republic/republique-centrafricaine-besoins-humanitaires-et-plan-de-reponse-cycle-de-programme-humanitaire-2027-publie-en-decembre-2026" target="_blank">CAR: République Centrafricaine : Besoins humanitaires et plan de réponse - Cycle de programme humanitaire 2027 (Publié en décembre 2026)</a></div>
+  <div class="article-summary">In the Central African Republic, 1.9 million people will require humanitarian aid in 2027, with a $277.6 million plan focusing on the most critical needs amidst persistent insecurity and climate shocks. This situation underscores how climate impacts exacerbate existing vulnerabilities, demanding a more agile and localized humanitarian response to effectively support affected communities.</div>
+  <div class="article-meta">Dec 24, 2026  11:43 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">2</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/world/2026/dec/24/denmark-aggressive-green-targets-economy-minister-lars-aagaard" target="_blank">Denmark’s ‘aggressive’ green targets not holding back economy, says minister</a></div>
+  <div class="article-summary">Lars Aagaard says fears about climate goals proven wrong amid near-record employment, growth and low public debtThe pursuit of the world’s “most aggressive” national climate target is not holding back Denmark’s economy, according to the country’s gro…</div>
+  <div class="article-meta">Dec 24, 2026  09:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/23122026/a-mining-company-wanted-a-law-passed-its-private-foundation-helped-drum-up-support/" target="_blank">A Mining Company Wanted a Law Passed. Its Private Foundation Helped Drum Up Support.</a></div>
+  <div class="article-summary">This story is a partnership between Inside Climate News and the Billings Gazette. A mining firm’s private foundation in Montana pushed tirelessly this year to generate local support for the Crow Revenue Act, a federal land-swap bill designed to benef…</div>
+  <div class="article-meta">Dec 23, 2026  22:00 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Thursday, December 24, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
