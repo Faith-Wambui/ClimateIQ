@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Monday, December 28, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">27</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">5</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">3</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 3 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:56%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 7 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 17 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">3</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/28/good-environment-news-trump-rollbacks" target="_blank">Seven pieces of good US environment news that defied Trump’s rollbacks</a></div>
+  <div class="article-summary">Despite the Trump administration's aggressive rollback of environmental regulations, including weakening protections for national forests and wildlife habitats, activists and researchers achieved significant victories in 2026. These successes, spanning both land and sea, demonstrate a growing momentum for conservation at state and local levels, offering a crucial counterpoint to federal deregulation and its implications for climate action.</div>
+  <div class="article-meta">Dec 28, 2026  16:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/28122026/life-near-americas-deadliest-coal-plant/" target="_blank">Life Near America’s Deadliest Coal Plant</a></div>
+  <div class="article-summary">Residents near the nation's deadliest coal plant, identified as a significant polluter, are experiencing severe respiratory distress. This ongoing health crisis underscores the direct human cost of weakened environmental regulations, highlighting the urgent need for robust climate action to protect vulnerable communities.</div>
+  <div class="article-meta">Dec 28, 2026  15:40 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/28/campaign-uk-climate-and-nature-service-neets-youth-jobs" target="_blank">‘Young people bring ideas’: how a UK climate and nature service could help solve Neets crisis</a></div>
+  <div class="article-summary">A proposed UK climate and nature service could offer a vital pathway for the nearly 1 million young people currently not in education, employment, or training (Neets) to gain meaningful work. This initiative aims to address both the youth unemployment crisis and the urgent need for climate action by creating jobs that AI cannot easily replicate.</div>
+  <div class="article-meta">Dec 28, 2026  15:00 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/28/solar-powered-e-bikes-could-expand-15-minute-city-range-by-157-to-242/" target="_blank">Solar-powered e-bikes could expand 15-minute city range by 157% to 242%</a></div>
+  <div class="article-summary">A new urban planning model from Peking University researchers, integrating solar-powered e-bikes with the 15-minute city concept, could expand accessible urban range by 157% to 242%. This innovation significantly boosts climate action by enabling wider access to amenities with renewable energy, slashing carbon emissions by up to 23 million kilograms per square kilometer annually.</div>
+  <div class="article-meta">Dec 28, 2026  17:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/28/powerful-plugboat-new-electric-tug-packs-over-7000-hp-and-a-6-mwh-battery/" target="_blank">Powerful plugboat: new electric tug packs over 7,000 hp and a 6 MWh battery</a></div>
+  <div class="article-summary">The Svitzer Balder, a new electric port tug, has launched with an astounding 7,100 hp and a massive 6 MWh battery. This powerful vessel signals a significant leap in decarbonizing maritime operations, demonstrating that high-performance electric solutions are now viable for demanding industrial tasks.</div>
+  <div class="article-meta">Dec 28, 2026  16:50 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/28/safety-lapses-cited-in-fatal-collapse-at-1-05-gw-caes-project-in-china/" target="_blank">Safety lapses cited in fatal collapse at 1.05 GW CAES project in China</a></div>
+  <div class="article-summary">Safety lapses, including delayed roof support and unmonitored blast vibrations, led to a fatal collapse at China's 1.05 GW compressed air energy storage (CAES) project in Inner Mongolia, killing four workers. This incident highlights critical safety oversights in developing large-scale CAES facilities, underscoring the urgent need for robust, specific industry standards to prevent future tragedies and ensure the safe deployment of this vital clean energy technology.</div>
+  <div class="article-meta">Dec 28, 2026  16:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/28/us-developer-completes-1-3-gw-mammoth-solar-complex/" target="_blank">US developer completes 1.3 GW Mammoth Solar complex</a></div>
+  <div class="article-summary">Doral Renewables has commissioned its 1.3 GW Mammoth Solar complex in Indiana, the largest solar project in the state, capable of powering 250,000 homes. This significant expansion of renewable energy capacity directly combats climate change by displacing substantial amounts of fossil fuel-generated electricity.</div>
+  <div class="article-meta">Dec 28, 2026  15:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/28/solar-curtailment-in-spain-jumps-130-as-grid-congestion-shifts-south/" target="_blank">Solar curtailment in Spain jumps 130% as grid congestion shifts south</a></div>
+  <div class="article-summary">Spain's solar curtailment surged 130% to 3.47 TWh through August 2026, driven by grid congestion increasingly impacting southern regions like Badajoz and Seville. This significant loss of clean energy generation highlights critical infrastructure bottlenecks that hinder the country's renewable energy transition and its ability to meet climate targets.</div>
+  <div class="article-meta">Dec 28, 2026  14:15 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">4</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/society/2026/dec/28/reader-donations-guardian-charity-appeal" target="_blank">Reader donations pass £600,000 at halfway point of Guardian charity appeal</a></div>
+  <div class="article-summary">Guardian readers have already donated over £600,000 to a climate crisis and extreme weather relief fund, hitting the halfway mark of their 2026 appeal. This significant contribution will directly aid communities ravaged by climate impacts through partnerships with Care International UK, the Global Greengrants Fund UK, and the Gumbi Education Fund.</div>
+  <div class="article-meta">Dec 28, 2026  14:08 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/28122026/immigration-crackdown-undermines-a-20-million-bid-to-revive-texas-fishery/" target="_blank">Immigration Crackdown Undermines a $20 Million Bid to Revive Texas Fishery</a></div>
+  <div class="article-summary">The Resistance, Part 4: Diane Wilson, the renowned Texas environmental activist, wanted to help bring back the local oyster industry with $20 million from the proceeds of her landmark settlement with a giant petrochemical plant that had polluted Lava…</div>
+  <div class="article-meta">Dec 28, 2026  13:15 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/28122026/rising-groundwater-high-costs-complicate-miami-dades-septic-system-overhaul/" target="_blank">Rising Groundwater, High Costs Complicate Miami-Dade’s Septic System Overhaul</a></div>
+  <div class="article-summary">When Miami-Dade County launched its effort to replace septic systems with sewer connections in January 2022, the average cost to residents was about $7,500. Nearly five years later, county officials estimate that connecting a home to a centralized se…</div>
+  <div class="article-meta">Dec 28, 2026  12:55 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/28/extreme-weather-uk-wildlife-2026-national-trust" target="_blank">Land of fire and drought: how extreme weather affected UK wildlife in 2026</a></div>
+  <div class="article-summary">Report lays bare devastation of heat and storms in England, Wales and Northern Ireland, but it is not all bad newsIt was a year of thrilling sightings in the parks and gardens of the UK, from hummingbird hawk-moths toblack-crowned night herons.But th…</div>
+  <div class="article-meta">Dec 28, 2026  09:00 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Monday, December 28, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
