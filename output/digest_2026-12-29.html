@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Tuesday, December 29, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">42</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 2 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:54%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 7 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 33 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">2</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/us-news/2026/dec/29/trump-methane-epa-deaths" target="_blank">Experts predict about 8,350 US deaths and $129bn in damages from Trump methane plan</a></div>
+  <div class="article-summary">A new analysis projects that rolling back Biden-era methane pollution limits will lead to approximately 8,350 U.S. deaths and $159 billion in damages. This rollback, championed by the Trump administration, significantly underestimates the human and economic costs compared to the savings it purports to offer industry. The findings highlight the critical link between methane emissions and public health, underscoring the climate imperative of stringent pollution controls.</div>
+  <div class="article-meta">Dec 29, 2026  14:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/uk-news/2026/dec/29/uk-must-break-rosebank-oilfield-reliance-on-fossil-fuels-says-energy-minister" target="_blank">UK must break reliance on fossil fuels, energy minister says ahead of Rosebank decision</a></div>
+  <div class="article-summary">UK Energy Minister Michael Shanks declared a "line in the sand" moment as the government faces a decision on the Rosebank oilfield, emphasizing the urgent need to end reliance on volatile fossil fuel markets. This strategic pivot is crucial for escaping high energy prices and achieving climate goals by transitioning away from oil and gas.</div>
+  <div class="article-meta">Dec 29, 2026  13:45 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/29/hitachi-kyoto-university-build-ai-platform-for-lead-free-perovskites/" target="_blank">Hitachi, Kyoto University build AI platform for lead-free perovskites</a></div>
+  <div class="article-summary">Hitachi and Kyoto University are leveraging AI to accelerate the development of lead-free perovskite solar cells and water-splitting photocatalysts, aiming to overcome the stability and manufacturing challenges that have historically hindered these promising clean energy technologies. This initiative, funded by the Japan Science and Technology Agency, could significantly speed up the transition to more efficient and sustainable energy solutions by streamlining material discovery and optimizing production processes.</div>
+  <div class="article-meta">Dec 29, 2026  16:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/29/sumitomo-offers-zero-upfront-pv-storage-ppa-for-japanese-homes/" target="_blank">Sumitomo offers zero-upfront PV-storage PPA for Japanese homes</a></div>
+  <div class="article-summary">Starting April 2027, Japanese homebuilders will be able to offer new detached homes with zero-upfront solar, battery, and energy management systems thanks to Sumitomo's new SC Smart Energy unit. This move directly addresses a new regulation mandating battery storage for higher-tier new homes, accelerating the adoption of renewable energy solutions and potentially reducing household carbon footprints nationwide.</div>
+  <div class="article-meta">Dec 29, 2026  14:01 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/29/german-researchers-propose-new-designs-for-more-sustainable-repairable-solar-modules/" target="_blank">German researchers propose new designs for more sustainable, repairable solar modules</a></div>
+  <div class="article-summary">Researchers at TH Köln have identified ways to improve the sustainability and repairability of solar modules, including thinner glass, alternative encapsulation materials and junction boxes designed to allow component replacement. The findings also s…</div>
+  <div class="article-meta">Dec 29, 2026  13:15 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/29/electric-float-rose-bowl-parade-evs-lcftra/" target="_blank">The World’s Craziest EV Is Back (Exclusive CleanTechnica Interview, Part 2)</a></div>
+  <div class="article-summary">The La Cañada Flintridge Tournament of Roses Association (LCFTRA) is showcasing the world's only all-electric float, "EVeryone is EVited," at the Rose Parade, demonstrating that complex, animated displays can be powered without fossil fuels. This ambitious project, driven by innovation and a spirit of experimentation, highlights the practical application of electric technology beyond personal vehicles, pushing the boundaries for climate-friendly public spectacles.</div>
+  <div class="article-meta">Dec 29, 2026  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/29/solar-yearbook-2026-uk-solar-breaks-records-as-balcony-pv-opens-new-market/" target="_blank">Solar Yearbook 2026: UK solar breaks records as balcony PV opens new market</a></div>
+  <div class="article-summary">UK solar broke new records in 2026 as government auctions secured 4.9 GW of capacity, rooftop installations surged and balcony PV became legal across Great Britain. The arrival of plug-in solar opened new opportunities for households, while large sol…</div>
+  <div class="article-meta">Dec 29, 2026  13:00 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>💰  Climate Finance</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/29/qualitas-energy-acquires-1-34-gwh-solar-plus-storage-project-in-chile/" target="_blank">Qualitas Energy acquires 1.34 GWh solar-plus-storage project in Chile</a></div>
+  <div class="article-summary">Qualitas Energy just bought a massive 168 MW solar and 1,344 MWh battery storage project in Chile's Tarapacá region, set to go online in 2027. This acquisition bolsters Chile's renewable energy capacity, crucial for decarbonizing its grid and meeting ambitious climate goals.</div>
+  <div class="article-meta">Dec 29, 2026  15:00 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/democratic-republic-congo/west-and-central-africa-2026-regional-funding-status-general-overview-28-december-2026" target="_blank">DR Congo: West and Central Africa: 2026 Regional Funding Status - General Overview (as of 28 December 2026)</a></div>
+  <div class="article-summary">The Democratic Republic of Congo and wider West and Central Africa are facing a critical funding shortfall for humanitarian aid in 2026, with only 35% of the $7.1 billion required secured as of December 28th. This deficit directly jeopardizes essential climate adaptation and resilience efforts for millions already displaced and vulnerable to increasingly severe climate impacts across the region.</div>
+  <div class="article-meta">Dec 29, 2026  15:10 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/sudan/wfp-sudan-country-brief-december-2026" target="_blank">WFP Sudan Country Brief - December 2026</a></div>
+  <div class="article-summary">Country: SudanSource: World Food ProgrammePlease refer to the attached file.In November, WFP assisted 2.5 million people, including 478,000 people in areas classified as at Risk of Famine (RoF).November marked WFP’s lowest monthly reach in 2026, down…</div>
+  <div class="article-meta">Dec 29, 2026  11:19 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/bolivia-plurinational-state/unicef-latin-america-and-caribbean-region-humanitarian-situation-report-no-2-el-nino-multi-country-preparedness-and-response-18-september-11-december-2026" target="_blank">Bolivia: UNICEF Latin America and Caribbean Region Humanitarian Situation Report No. 2 (El Niño Multi-Country Preparedness and Response), 18 September - 11 December 2026</a></div>
+  <div class="article-summary">Countries: Bolivia (Plurinational State of), Argentina, Colombia, Cuba, Ecuador, El Salvador, Guatemala, Haiti, Honduras, Nicaragua, Paraguay, Peru, Venezuela (Bolivarian Republic of)Source: UN Children's FundPlease refer to the attached file.Highlig…</div>
+  <div class="article-meta">Dec 29, 2026  09:54 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/ukraine/gender-humanitarian-action-working-group-time-1400-1530-date-09122026-meeting-minutes-enuk" target="_blank">Ukraine: Gender in Humanitarian Action Working Group Time: 14:00–15:30 Date: 09.12.2026 [Meeting Minutes] [EN/UK]</a></div>
+  <div class="article-summary">Latest Updates
+
+Afghanistan
+
+Data for Afghanistan: Needs & Monitoring — Provincial Urgency Index, November 2026
+
+Afghanistan
+
+Data for Afghanistan: Afghanistan Food Prices & Food Insecurity Report — December 2026
+
+Sudan
+
+WFP Sudan Market Monitor - De…</div>
+  <div class="article-meta">Dec 29, 2026  05:35 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/colombia/colombia-reporte-plan-de-respuesta-necesidades-humanitarias-hnrp-2026-en-el-sistema-5w-entre-enero-y-noviembre-de-2026" target="_blank">Colombia: Reporte Plan de Respuesta a Necesidades Humanitarias HNRP 2026 en el Sistema 5W entre enero y noviembre de 2026</a></div>
+  <div class="article-summary">Country: ColombiaSources: El Equipo Humanitario País Colombia, Grupo Interagencial sobre Flujos Migratorios Mixtos, R4V, UN Office for the Coordination of Humanitarian AffairsPlease refer to the attached Infographic.En lo corrido de 2026, socios huma…</div>
+  <div class="article-meta">Dec 28, 2026  23:03 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🔬  Science & Research</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/29/songs-midwifery-chat-technology-understanding-whales-cetaceans-conservation" target="_blank">The secret world of whales: how science is revealing the truth about these extraordinary creatures</a></div>
+  <div class="article-summary">New technology like drones and AI is revealing the complex social lives and emotional depth of whales, from super-groups of up to 700 fin and humpback whales in the Southern Ocean to sperm whales assisting in births. This unprecedented insight into these sentient mammals, potentially indicating a revival in whale populations thanks to conservation efforts like krill no-take zones, underscores their critical role in marine ecosystems and the broader health of our planet.</div>
+  <div class="article-meta">Dec 29, 2026  14:00 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">2</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/29122026/wild-sloth-populations-collapse-unknown/" target="_blank">How Many Sloths Are Left in the Wild? No One Knows—But Countries Export Them Anyway</a></div>
+  <div class="article-summary">Captive: Thirteenth in a series about the wildlife trade. IMBOTERO, Guyana—Rebecca Cliffe panned her spotlight through the dark, illuminating a few feet of vegetation in a forest that stretched hundreds of miles. The small wooden boat she sat in drif…</div>
+  <div class="article-meta">Dec 29, 2026  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/29122026/new-york-city-environmental-protection-police-understaffed/" target="_blank">Vacancies Mount in Police Force Charged With Protecting New York City’s Drinking Water</a></div>
+  <div class="article-summary">The New York City Department of Environmental Protection Police, crucial for protecting the city's unfiltered drinking water supply, is facing significant staffing shortages. This depletion of officers directly jeopardizes the security and integrity of the vast upstate watershed system, a vital climate resilience asset for millions.</div>
+  <div class="article-meta">Dec 29, 2026  12:55 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Tuesday, December 29, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
