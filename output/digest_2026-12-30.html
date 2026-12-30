@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Wednesday, December 30, 2026</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">42</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😐</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 1 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:53%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 4 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Mixed Signals — 37 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/30122026/bipartisan-american-affordability-weakens-water-protection/" target="_blank">How BAAJA Weakens State and Tribal Water Protection Powers</a></div>
+  <div class="article-summary">The recently passed permitting reform bill includes changes to the Clean Water Act that could weaken states’ and tribes’ authority to modify or deny federally permitted projects and delay the adoption of new water quality recommendations. The Biparti…</div>
+  <div class="article-meta">Dec 30, 2026  12:55 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Electrek</div>
+  <div class="article-title"><a href="https://electrek.co/2026/12/30/e-quipment-highlight-volvos-biggest-electric-excavator-is-built-to-move-mountains/" target="_blank">E-quipment highlight: Volvo’s biggest electric excavator is built to move MOUNTAINS</a></div>
+  <div class="article-summary">Volvo CE has launched its largest electric excavator, the 155-ton EC1500 Electric, designed for continuous, grid-connected operation in large-scale mining. This move is critical for decarbonizing heavy industry, offering a zero-emission solution for massive material handling that directly addresses the climate impact of mining operations.</div>
+  <div class="article-meta">Dec 30, 2026  15:19 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/30/solar-yearbook-2026-sub-saharan-africas-pv-market-surges-with-off-grid-demand-driving-hidden-boom/" target="_blank">Solar Yearbook 2026: Off-grid demand drives growth in Sub-Saharan Africa’s PV markets</a></div>
+  <div class="article-summary">Sub-Saharan Africa's solar market surged in 2026, fueled by Zambia's utility-scale buildout and South Africa's private power sector, with off-grid solutions in Nigeria and Angola showing significant growth. This expansion, particularly in battery storage and mini-grids, is crucial for accelerating clean energy access and reducing reliance on fossil fuels across the region.</div>
+  <div class="article-meta">Dec 30, 2026  15:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2026/12/30/op-ed-impressed-by-what-byd-evs-can-do-well-i-told-you-so/" target="_blank">Op-Ed: Impressed by What BYD EVs Can Do? Well, I Told You So</a></div>
+  <div class="article-summary">BYD's impressive electric vehicle manufacturing capabilities, showcased on CBS's 60 Minutes in Zhengzhou, highlight the rapid global shift towards electrification. This surge in EV production, driven by companies like BYD, is crucial for decarbonizing transportation and meeting critical climate targets.</div>
+  <div class="article-meta">Dec 30, 2026  14:39 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/30/energy-shifts-2026-silvers-60-slump-defies-solars-copper-pivot/" target="_blank">Energy Shifts 2026: Silver’s 60% slump defies solar’s copper pivot</a></div>
+  <div class="article-summary">Despite a dramatic 60% price slump for silver after a January 2026 record, major solar manufacturers like Longi and Aiko are accelerating their pivot to copper-based alternatives, aiming to cut costs and reduce reliance on the volatile metal. This shift, driven by silver's high cost and price volatility, signals a significant move towards more stable materials in solar panel production, potentially impacting the long-term demand for silver in the renewable energy sector.</div>
+  <div class="article-meta">Dec 30, 2026  14:15 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2026/12/30/indias-commissioned-grid-scale-battery-storage-reaches-21-gwh/" target="_blank">India’s commissioned grid-scale battery storage reaches 21 GWh</a></div>
+  <div class="article-summary">India has rapidly scaled up its grid-scale battery storage, commissioning 20.2 GWh in 2026 alone and reaching a cumulative 21 GWh. This significant build-out, largely driven by private investment, is crucial for integrating intermittent renewable energy sources like solar and wind, thereby accelerating India's transition away from fossil fuels and bolstering its climate goals.</div>
+  <div class="article-meta">Dec 30, 2026  14:01 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/cameroon/cameroon-humanitarian-update-december-2026" target="_blank">Cameroon Humanitarian Update - December 2026</a></div>
+  <div class="article-summary">Cameroon is empowering local and national NGOs to lead its humanitarian response, a critical shift for the 2.9 million people needing aid in 2026 due to ongoing conflicts. This transition, part of a global "Humanitarian Reset," aims to ensure aid is more responsive and community-driven, potentially improving effectiveness in regions like the Far North and North-West.</div>
+  <div class="article-meta">Dec 30, 2026  14:35 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/niger/niger-mecanisme-de-reponse-rapide-rrm-apercu-novembre-2026" target="_blank">Niger : Mécanisme de Réponse Rapide (RRM) - Aperçu novembre 2026</a></div>
+  <div class="article-summary">Country: NigerSources: Action contre la Faim France, Agency for Technical Cooperation and Development, Danish Refugee Council, Government of Niger, International Rescue Committee, UN Children's Fund, UN Office for the Coordination of Humanitarian Aff…</div>
+  <div class="article-meta">Dec 30, 2026  02:14 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/poland/poland-protection-sector-meeting-meeting-minutes-30-october-2026-enpl" target="_blank">Poland: Protection Sector meeting - Meeting Minutes (30 October 2026) [EN/PL]</a></div>
+  <div class="article-summary">Latest Updates
+
+DR Congo
+
+Haut-Uélé | Présence opérationnelle des partenaires de la riposte à Ebola au 17 Décembre 2026
+
+South Sudan + 3 more
+
+WHO Weekly Situation Update on Ongoing Health Emergency Events in South Sudan - Week #52, Date: 21 to 27 De…</div>
+  <div class="article-meta">Dec 30, 2026  02:14 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/syrian-arab-republic/syrian-arab-republic-overview-humanitarian-response-january-november-2026-enar" target="_blank">Syrian Arab Republic: Overview of humanitarian response (January - November 2026) [EN/AR]</a></div>
+  <div class="article-summary">Attachments
+
+Download Infographic (PDF | 8.48 MB | 4 pages - English version)
+
+Download Infographic (PDF | 8.29 MB | 4 pages - Arabic version)
+
+Disclaimer
+
+UN Office for the Coordination of Humanitarian Affairs
+
+To learn more about OCHA's activities,…</div>
+  <div class="article-meta">Dec 29, 2026  22:53 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/venezuela-bolivarian-republic/venezuela-5w-presencia-operativa-humanitaria-2026-quien-hace-que-donde-cuando-y-para-quien-al-30-de-noviembre-de-2026" target="_blank">Venezuela 5W - Presencia Operativa Humanitaria 2026 - ¿Quién hace qué, dónde, cuándo y para quién? (Al 30 de noviembre de 2026)</a></div>
+  <div class="article-summary">Attachments
+
+Download Infographic (PDF | 13.41 MB | 5W Nov. ES)
+
+Disclaimer
+
+UN Office for the Coordination of Humanitarian Affairs
+
+To learn more about OCHA's activities, please visit https://www.unocha.org/.
+
+Latest Updates…</div>
+  <div class="article-meta">Dec 29, 2026  19:39 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">4</span>
+  </div>
+  <div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/map/democratic-republic-congo/haut-uele-presence-operationnelle-des-partenaires-de-la-riposte-ebola-au-17-decembre-2026" target="_blank">DR Congo: Haut-Uélé | Présence opérationnelle des partenaires de la riposte à Ebola au 17 Décembre 2026</a></div>
+  <div class="article-summary">While the provided text focuses on humanitarian updates and Ebola response in various African nations and Haiti for December 2026, it doesn't contain information about climate events or their impact. Therefore, a climate-focused summary cannot be generated from this content.</div>
+  <div class="article-meta">Dec 30, 2026  15:35 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/30122026/the-environmental-consequences-of-desalination-in-corpus-christi/" target="_blank">The Environmental Consequences of Desalination in Corpus Christi</a></div>
+  <div class="article-summary">Corpus Christi's new desalination plant, aiming to secure freshwater, is now discharging hypersaline brine into the Aransas Bay, threatening local marine life and delicate ecosystems. This concentrated saltwater discharge could disrupt the bay's delicate balance, impacting the bottlenose dolphin populations and the broader health of the Gulf Coast environment.</div>
+  <div class="article-meta">Dec 30, 2026  13:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/commentisfree/2026/dec/30/2026-2027-boom-bust-investment-ai-climate-risks-global-financial-crisis" target="_blank">If 2026 was the year of living dangerously, 2027 looks like a straight choice between boom and bust | Larry Elliott</a></div>
+  <div class="article-summary">Investment in AI will continue to rise or the bubble will burst. With climate risks circling too, the threat of a global financial crisis is all too realAnalysis: Five charts that underpin the UK economy in 2027Recession alarm bells started to clang…</div>
+  <div class="article-meta">Dec 30, 2026  11:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/us-news/ng-interactive/2026/dec/29/california-highway-1-pacific-ocean-future-climate" target="_blank">California’s most scenic highway is crumbling into the Pacific. Can it survive?</a></div>
+  <div class="article-summary">In 90 years since construction began, Highway 1 has battled mudslides, wildfires and coastal erosion. Viability questions linger after a year of extreme weatherCalifornia’s most scenic highway was built on borrowed time.The section of Highway 1 carve…</div>
+  <div class="article-meta">Dec 29, 2026  19:00 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Wednesday, December 30, 2026. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
