@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Friday, January 01, 2027</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">🌍 Today's Climate News Digest</div>
+    <p>Here is your curated selection of today's most important climate stories.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">26</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">7</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">5</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😊</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 1 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:61%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 8 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Cautiously Optimistic — 17 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">4</span>
+  </div>
+  <div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2027/01/01/china-pushes-local-car-sales-with-revival-of-ev-purchase-rebates/" target="_blank">China Pushes Local Car Sales with Revival of EV Purchase Rebates</a></div>
+  <div class="article-summary">China is reviving EV purchase rebates and removing subsidies for gasoline cars by 2027, a move that will significantly boost domestic electric vehicle sales and exports. This policy shift accelerates the global transition away from fossil fuel vehicles, directly impacting emissions reduction targets.</div>
+  <div class="article-meta">Jan 01, 2027  15:38 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2027/01/01/energy-shifts-2026-grid-fees-give-german-batteries-a-hard-deadline/" target="_blank">Energy Shifts 2026: Grid fees give German batteries a hard deadline</a></div>
+  <div class="article-summary">Germany's grid regulator has set a firm 2029 deadline for new battery storage projects to secure exemption from grid fees, impacting investment decisions and potentially slowing the deployment of crucial grid assets. This decision, finalized on December 23rd, creates a hard stop for developers to reach final investment decisions by January 1, 2027, to avoid new capacity charges that could range from €4-€7/kW/year, directly affecting the economics of grid-scale storage needed to balance renewable energy.</div>
+  <div class="article-meta">Jan 01, 2027  13:45 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/01012027/house-democrats-2027-bipartisan-climate-agenda/" target="_blank">House Democrats Map Out Bipartisan Climate Agenda for 2027</a></div>
+  <div class="article-summary">House Democrats, despite commanding majorities, are prioritizing a bipartisan climate agenda for 2027, recognizing President Trump's veto power. This strategic approach aims to secure durable climate policy that can withstand political shifts, ensuring progress on critical environmental goals.</div>
+  <div class="article-meta">Jan 01, 2027  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">Carbon Brief</div>
+  <div class="article-title"><a href="https://www.carbonbrief.org/analysis-evs-data-centres-and-summer-heat-lifts-uk-electricity-use-again-in-2026" target="_blank">Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026</a></div>
+  <div class="article-summary">UK electricity demand rose for the third year in a row in 2026, after electric vehicle (EV) use surged, data centres expanded and cooling needs spiked in record summer heat.
+
+Carbon Brief analysis shows that record output from renewables covered all…</div>
+  <div class="article-meta">Jan 01, 2027  09:00 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2027/01/01/energy-shifts-2026-larger-storage-cells-reach-volume-production-as-lithium-prices-swing/" target="_blank">Energy Shifts 2026: Larger storage cells reach volume production as lithium prices swing</a></div>
+  <div class="article-summary">Larger, 500Ah+ battery cells are now in volume production, hitting over 10% of utility-scale shipments in early 2026, a significant shift in energy storage technology. This development is crucial as it promises to drive down costs and accelerate the deployment of renewable energy, despite volatile lithium prices.</div>
+  <div class="article-meta">Jan 01, 2027  16:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-indias-pv-market-hits-record-installations-as-manufacturing-expands/" target="_blank">Solar Yearbook 2026: India’s PV market hits record installations as manufacturing expands</a></div>
+  <div class="article-summary">India installed a record 35.2 GW of solar power in the first nine months of 2026, fueled by a boom in domestic manufacturing. This rapid expansion, despite grid and supply chain hurdles, significantly bolsters India's renewable energy capacity, crucial for its climate goals.</div>
+  <div class="article-meta">Jan 01, 2027  14:45 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2027/01/01/mexico-selects-11-solar-projects-in-second-renewable-energy-tender/" target="_blank">Mexico selects 11 solar projects in second renewable energy tender</a></div>
+  <div class="article-summary">Mexico just awarded contracts for 2,701 MW of new solar and wind power, attracting over $3.5 billion in investment. This significant expansion of clean energy capacity is a crucial step in the country's transition away from fossil fuels, directly contributing to global emissions reduction goals.</div>
+  <div class="article-meta">Jan 01, 2027  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-mexico-revives-utility-scale-pv-development/" target="_blank">Solar Yearbook 2026: Mexico revives utility-scale PV development</a></div>
+  <div class="article-summary">Mexico's utility-scale solar market roared back to life in 2026, unlocking gigawatts of new projects through innovative public-private investment. This revival is crucial for the climate as it signals a significant ramp-up in clean energy deployment, moving Mexico closer to its emissions reduction targets.</div>
+  <div class="article-meta">Jan 01, 2027  12:15 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2027/01/01/greece-installs-record-2-9-gw-of-solar-in-first-10-months-of-2026/" target="_blank">Greece installs record 2.9 GW of solar in first 10 months of 2026</a></div>
+  <div class="article-summary">Greece has achieved a record 2.9 GW of new solar installations in the first ten months of 2026, significantly outpacing last year's 1.9 GW and pointing to a substantial acceleration in renewable energy deployment. This surge in solar capacity is a critical step for Greece in decarbonizing its energy sector and contributing to broader European climate goals.</div>
+  <div class="article-meta">Jan 01, 2027  11:30 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>💰  Climate Finance</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2027/01/01/south-korean-investors-buy-into-australian-solar-park-with-220-mwh-bess/" target="_blank">South Korean investors buy into Australian solar park with 220 MWh BESS</a></div>
+  <div class="article-summary">South Korean investors KIND and KOMIPO have acquired a stake in Australia's 130 MW Winton North solar park, which includes a significant 220 MWh battery storage system. This investment signals growing international confidence in Australian renewable energy projects and their capacity to integrate large-scale battery storage, crucial for grid stability and the transition away from fossil fuels.</div>
+  <div class="article-meta">Jan 01, 2027  10:45 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌪️  Disasters & Extreme Weather</h2>
+    <span class="category-count">2</span>
+  </div>
+  <div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/haiti/haiti-violence-and-displacement-carrefour-and-port-au-prince-communes-situation-report-no-2-30-december-2026" target="_blank">Haiti: Violence and displacement in Carrefour and Port-au-Prince communes - Situation report No. 2 (as of 30 December 2026)</a></div>
+  <div class="article-summary">Country: HaitiSource: UN Office for the Coordination of Humanitarian AffairsPlease refer to the attached file.ore than 39,000 people (10,855 households) had been displaced as of 23 December, according to the International Organization for Migration (…</div>
+  <div class="article-meta">Dec 31, 2026  20:44 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">ReliefWeb (Climate)</div>
+  <div class="article-title"><a href="https://reliefweb.int/report/pakistan/multi-sector-rapid-needs-assessment-msrna-drought-tharparkar-and-umer-kot-sindh" target="_blank">Pakistan: Multi-Sector Rapid Needs Assessment (MSRNA): drought in Tharparkar and Umer Kot, Sindh</a></div>
+  <div class="article-summary">Country: PakistanSource: UN Office for the Coordination of Humanitarian AffairsPlease refer to the attached file.The 2026 monsoon largely failed across Tharparkar and Umer Kot. Mirpur Khas Division (Tharparkar, Umer Kot and Mirpur Khas districts) rec…</div>
+  <div class="article-meta">Dec 31, 2026  16:39 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">3</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports" target="_blank">UK launches tariffs on high-carbon imports to level playing field for domestic firms</a></div>
+  <div class="article-summary">The UK has introduced carbon border tariffs on imports of high-carbon goods like steel and cement, aiming to prevent "carbon leakage" and protect domestic industries. This move, the first of its kind globally, directly prices the climate impact of these imports, potentially influencing global emissions reduction efforts.</div>
+  <div class="article-meta">Jan 01, 2027  11:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2027/jan/01/could-we-fix-the-climate-crisis-by-2050-what-it-would-take" target="_blank">Could we fix the climate crisis by 2050? This is what it would take</a></div>
+  <div class="article-summary">Experts suggest a drastic shift away from fossil fuels by 2050 could limit global warming to 1.6°C, a scenario that, while still challenging with intensified extreme weather and sea-level rise, averts the catastrophic 2.8°C trajectory of current policies. Achieving this requires a monumental, global effort to decarbonize, underscoring the critical urgency for immediate, decisive climate action to mitigate irreversible damage.</div>
+  <div class="article-meta">Jan 01, 2027  10:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/environment/2026/dec/31/challenging-states-datacentres-fossil-fuel-offenders-climate-court-wins-2026" target="_blank">Challenging states, datacentres and fossil fuel offenders: a year of climate court wins</a></div>
+  <div class="article-summary">With Cop31 stalled, legal action is proving more effective in holding polluters to accountThe Cop31 climate talks in Antalyacollapsedin November after an impasse over the mention of fossil fuels. But while international climate diplomacy may have sta…</div>
+  <div class="article-meta">Dec 31, 2026  16:30 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Friday, January 01, 2027. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
