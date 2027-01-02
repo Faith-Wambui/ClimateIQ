@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="static/Climate IQ.png"/>
+  <title>🌍 Daily Climate News Digest</title>
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f0ede6;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fffcf7;
+      border: 1px solid #d9d3c7;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    /* Header */
+    .header {
+      background: #1a3a2a;
+      padding: 40px 48px 32px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #7aaa88;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #f5f2ec;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 13px;
+      color: #8aaa96;
+      letter-spacing: 1px;
+    }
+
+    /* Intro band */
+    .intro-band {
+      background: #eef7f0;
+      border-bottom: 3px solid #2d6a4f;
+      padding: 24px 48px;
+    }
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin-bottom: 10px;
+    }
+    .intro-band p {
+      font-size: 14.5px;
+      color: #3a5a48;
+      line-height: 1.7;
+    }
+    .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    }
+    .logo-img-footer {
+    height: 36px;
+    /* Footer logos often look better with a brightness boost on dark bg */
+    filter: brightness(1.1);
+
+    }
+    /* Stats bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e0dbd0;
+      background: #f7f4ee;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid #e0dbd0;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d6a4f;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Body */
+    .body { padding: 40px 48px; }
+
+    /* Category section */
+    .category {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .category:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      font-weight: 700;
+    }
+    .category-count {
+      font-size: 11px;
+      background: #2d6a4f;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Article card */
+    .article {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #faf8f3;
+      border: 1px solid #e8e3da;
+      border-left: 3px solid #2d6a4f;
+      border-radius: 2px;
+    }
+    .article:last-child { margin-bottom: 0; }
+    .article-source {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .article-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .article-title a {
+      color: #1a3a2a;
+      text-decoration: none;
+    }
+    .article-title a:hover { text-decoration: underline; }
+    .article-summary {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a3a2a;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #6a9478;
+      margin-bottom: 6px;
+    }
+    .footer a { color: #7aaa88; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/Faith-Wambui/ClimateIQ/main/logo.png" alt="Logo" class="logo-img" style="width:64px;height:64px;border-radius:8px"/>
+    </div>
+    <h1>🌍 Daily Climate News Digest</h1>
+    <div class="date">Saturday, January 02, 2027</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-band">
+    <div class="day-headline">⚡️ Global Climate Action Accelerates: Solar Surges, EVs Dominate, But Finance Battles Rage</div>
+    <p>Today’s digest reveals a dynamic landscape where renewable energy adoption is gaining unprecedented momentum, with Australia's solar boom and record global EV sales underscoring a decisive shift towards cleaner technologies. However, this progress is shadowed by persistent challenges, from the stalled scaling of sustainable food alternatives to the critical obstruction of vital climate finance for vulnerable nations by wealthy countries. The urgency for equitable solutions and robust policy support remains paramount as the world navigates these complex transitions.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">11</span>
+      <span class="stat-label">Articles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Sources</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+
+  
+    <div style="background:#f0f7f4;padding:16px 48px;border-bottom:1px solid #e0dbd0">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;
+                  color:#888;margin-bottom:8px">Climate Mood-o-meter 😊</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="color:#e74c3c;font-size:12px">😟 2 negative</span>
+        <div style="flex:1;height:8px;background:#e0dbd0;border-radius:4px;overflow:hidden">
+          <div style="width:68%;height:100%;
+                      background:linear-gradient(90deg,#e74c3c,#f39c12,#27ae60);
+                      border-radius:4px"></div>
+        </div>
+        <span style="color:#27ae60;font-size:12px">😊 7 positive</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#666;margin-top:6px">
+        Cautiously Optimistic — 2 neutral articles
+      </div>
+    </div>
+  
+  <!-- Content -->
+  <div class="body">
+    <div class="category">
+  <div class="category-header">
+    <h2>🏛️  Policy & Regulation</h2>
+    <span class="category-count">2</span>
+  </div>
+  <div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/global-development/2027/jan/02/rich-countries-holding-up-global-treaty-to-tax-oil-and-gas-profits-greenpeace-says" target="_blank">Rich countries holding up global treaty to tax oil and gas profits, Greenpeace says</a></div>
+  <div class="article-summary">Wealthy nations are blocking a crucial UN tax treaty designed to generate billions from oil and gas profits for climate-vulnerable communities. This delay jeopardizes vital climate finance needed to address the escalating impacts of extreme weather events.</div>
+  <div class="article-meta">Jan 02, 2027  11:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2027/01/01/chinese-automakers-have-already-reshaped-philippine-auto-market/" target="_blank">Chinese Automakers Have Already Reshaped Philippine Auto Market</a></div>
+  <div class="article-summary">Chinese automakers are flooding the Philippine market with nearly 1 million units of annual vehicle manufacturing capacity built across Southeast Asia, leveraging zero-tariff import rules to bypass local assembly. This surge in imported vehicles, particularly electric models, signals a significant shift in the region's automotive landscape and has major implications for the transition to cleaner transportation.</div>
+  <div class="article-meta">Jan 02, 2027  07:01 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>⚡  Clean Technology</h2>
+    <span class="category-count">5</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2027/01/02/solar-yearbook-2026-brazils-utility-scale-pv-market-slows-as-energy-storage-gains-momentum/" target="_blank">Solar Yearbook 2026: Brazil’s utility-scale PV market slows, energy storage gains momentum</a></div>
+  <div class="article-summary">Brazil's utility-scale solar market faltered in 2026 due to grid limitations and financing challenges, but the nation's inaugural battery auctions, securing 3 GW, signal a critical shift towards enhanced renewable energy integration. This pivot to storage is vital for overcoming solar's intermittency, ensuring a more reliable and scalable clean energy future for the country.</div>
+  <div class="article-meta">Jan 02, 2027  12:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2027/01/01/top-selling-electric-vehicles-in-the-world-record-month-26-bev-share-in-november/" target="_blank">Top Selling Electric Vehicles in the World — Record Month, 26% BEV Share in November!</a></div>
+  <div class="article-summary">Global electric vehicle sales hit a new record in November, surpassing 2.25 million units and marking a significant acceleration in adoption. This surge, driven primarily by battery-electric vehicles (BEVs) which now account for 26% of the market, signals a decisive shift away from internal combustion engines, accelerating the transition to cleaner transportation.</div>
+  <div class="article-meta">Jan 02, 2027  07:58 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2027/01/01/toyota-kei-truck-solid-state-ev-battery-us-market/" target="_blank">Toyota Launches Kei Truck, Teases Solid State EV Battery For Sports Cars</a></div>
+  <div class="article-summary">Toyota is bringing its compact KEI-01 utility truck to the US in 2027 under its new "Scion by Toyota" brand, signaling a move towards innovative vehicle segments. While this specific model isn't electric, the company is simultaneously teasing a breakthrough solid-state EV battery technology, a development that could significantly accelerate the adoption of high-performance electric sports cars and reshape the automotive landscape.</div>
+  <div class="article-meta">Jan 02, 2027  05:58 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2027/01/01/kehua-tech-ranks-no-1-in-global-pcs-750-kw-shipments-among-chinese-brands-reinforcing-its-strength-in-utility-scale-energy-storage/" target="_blank">Kehua Tech Ranks No. 1 in Global PCS (>750 kW) Shipments Among Chinese Brands, Reinforcing Its Strength in Utility-Scale Energy Storage</a></div>
+  <div class="article-summary">Kehua Tech has secured the top spot globally among Chinese brands and second place worldwide for utility-scale energy storage inverter (PCS) shipments exceeding 750 kW. This leadership position underscores the accelerating deployment of large-scale battery systems crucial for grid stability and the integration of renewable energy sources.</div>
+  <div class="article-meta">Jan 02, 2027  00:30 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">CleanTechnica</div>
+  <div class="article-title"><a href="https://cleantechnica.com/2027/01/01/electric-aircraft-solar-powered-us-army-navy-airforce-marines-drones-votl/" target="_blank">US DoD Banks On Un-Crewed Fully Solar Powered Electric Aircraft</a></div>
+  <div class="article-summary">Support CleanTechnica's work through a Substack subscription, on Patreon, or on Stripe. Help us produce all of the high-quality, original content we publish week after week despite the challenges of content-scraping AI, antisocial media, inflation, a…</div>
+  <div class="article-meta">Jan 01, 2027  20:38 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>💰  Climate Finance</h2>
+    <span class="category-count">1</span>
+  </div>
+  <div class="article">
+  <div class="article-source">PV Magazine</div>
+  <div class="article-title"><a href="https://www.pv-magazine.com/2027/01/02/solar-yearbook-2026-australias-solar-investment-hits-record-highs-as-battery-storage-accelerates/" target="_blank">Solar Yearbook 2026: Australia’s solar investment hits record highs</a></div>
+  <div class="article-summary">Australia's solar sector surged in 2026, with record utility-scale investment and 3.47 GW of rooftop PV installed, driven by government tenders and a boom in battery storage. This rapid expansion, despite ongoing grid challenges, signifies a significant acceleration in the nation's transition away from fossil fuels, crucial for meeting global climate targets.</div>
+  <div class="article-meta">Jan 02, 2027  13:30 EAT</div>
+</div>
+
+</div>
+<div class="category">
+  <div class="category-header">
+    <h2>🌐  General Climate News</h2>
+    <span class="category-count">2</span>
+  </div>
+  <div class="article">
+  <div class="article-source">Inside Climate News</div>
+  <div class="article-title"><a href="https://insideclimatenews.org/news/02012027/plant-based-meat-comeback/" target="_blank">Can Plant-Based Meat Make a Comeback?</a></div>
+  <div class="article-summary">Beyond Meat, once a darling of the plant-based food craze, has seen its stock plummet and undergone a significant rebranding due to high costs and waning consumer interest. This setback highlights the challenges in scaling sustainable food alternatives, potentially slowing the transition away from traditional meat production and its associated climate impact.</div>
+  <div class="article-meta">Jan 02, 2027  13:00 EAT</div>
+</div>
+<div class="article">
+  <div class="article-source">The Guardian – Climate</div>
+  <div class="article-title"><a href="https://www.theguardian.com/society/2027/jan/02/report-malawi-village-gumbi-education-fund-john-vidal-guardian-charity-appeal" target="_blank">‘He wanted to help’: how a 2002 report kickstarted the transformation of a Malawi village</a></div>
+  <div class="article-summary">A 2002 report by journalist John Vidal, inspired by a visit to a struggling village in Malawi, has been credited with kickstarting a significant transformation there. This initiative, supported by the Guardian charity appeal, highlights how international attention and aid can directly address climate-vulnerable communities and foster sustainable development.</div>
+  <div class="article-meta">Jan 02, 2027  11:00 EAT</div>
+</div>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Climate IQ - AI Climate News Aggregator · Powered by Google Gemini</p>
+    <p>Generated on Saturday, January 02, 2027. Data sourced from public RSS feeds.</p>
+  </div>
+
+</div>
+</body>
+</html>
